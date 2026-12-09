@@ -570,8 +570,8 @@ h2 .serif-accent { font-size: 1.08em; }
 }
 .text-action:hover { text-decoration: underline; }
 
-.bento-accent-surface { background-color: var(--accent-soft); border-color: var(--accent-border); }
-.wide-card-inner { display: flex; align-items: center; justify-content: space-between; gap: 22px; }
+.bento-accent-surface { background-color: var(--accent-soft); border-color: var(--accent-border); justify-content: center; }
+.wide-card-inner { display: flex; align-items: center; justify-content: space-between; gap: 22px; width: 100%; }
 
 /* 3-Step Client Journey + Live Scroll Rail */
 .journey-rail-wrap {
