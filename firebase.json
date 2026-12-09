@@ -1,5 +1,6 @@
 {
   "hosting": {
+    "site": "agmlab",
     "public": ".",
     "ignore": [
       "firebase.json",

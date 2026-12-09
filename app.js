@@ -170,7 +170,7 @@ function buildInquirySummary() {
       `Project Brief:`,
       details,
       ``,
-      `Sent from https://agmstudioai.web.app`
+      `Sent from https://agmlab.web.app`
     ].join("\n")
   };
 }
