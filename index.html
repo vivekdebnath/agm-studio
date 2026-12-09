@@ -1,50 +1,43 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>AGM Studio — AI, Web &amp; Growth Engineering</title>
-  <meta name="description" content="AGM Studio partners with ambitious founders and teams to engineer AI Products, modern Web Platforms, and Digital Growth systems via our 6-Pillar delivery framework.">
-  <meta property="og:title" content="AGM Studio — AI, Growth &amp; Marketing Studio">
-  <meta property="og:description" content="Custom AI Agents, 60fps Web Platforms &amp; Growth Funnels built with our 6-Pillar Process: Plan, Create Tasks, Execute, Review, QA Test &amp; Deploy.">
+  <title>AGM Lab — Automate. Grow. Market. | Your AI Growth Marketing Partner</title>
+  <meta name="description" content="AGM Lab is your AI Growth Marketing Partner — engineering custom AI workflows, high-speed web platforms, and measurable growth funnels via a 6-Pillar execution process.">
+  <meta property="og:title" content="AGM Lab — Automate. Grow. Market.">
+  <meta property="og:description" content="Your AI Growth Marketing Partner. Production Web Apps, Custom AI Systems &amp; Growth Marketing executed through 6 structured QA Pillars.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://agmlab.web.app/">
-  <meta name="theme-color" content="#050505">
+  <meta id="themeColorMeta" name="theme-color" content="#090A0C">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/styles.css">
 </head>
 <body>
-  <!-- Scroll progress rail -->
   <div id="scrollProgress" class="scroll-progress" aria-hidden="true"></div>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-  <!-- Ambient Obsidian Glows -->
-  <div class="ambient-glow ambient-violet" aria-hidden="true"></div>
-  <div class="ambient-glow ambient-cyan" aria-hidden="true"></div>
-
-  <!-- Sticky Glass Navigation -->
+  <!-- Sticky Navigation -->
   <header class="site-header">
     <div class="container header-inner">
-      <a href="#top" class="brand-link" aria-label="AGM Studio Home">
+      <a href="#top" class="brand-link" aria-label="AGM Lab Home">
+        <!-- #02 Hexagonal Product-Forge Mark: A Apex + G Growth Arrow + 3-Pillar M -->
         <svg class="brand-mark" viewBox="0 0 64 64" fill="none" aria-hidden="true">
-          <defs>
-            <linearGradient id="navLogoGrad" x1="8" y1="8" x2="56" y2="56" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stop-color="#7C3AED"/>
-              <stop offset="100%" stop-color="#06B6D4"/>
-            </linearGradient>
-          </defs>
-          <rect width="64" height="64" rx="16" fill="#09090B"/>
-          <rect x="2" y="2" width="60" height="60" rx="14" stroke="url(#navLogoGrad)" stroke-opacity="0.7" stroke-width="2"/>
-          <path d="M15 44L26 20L37 44" stroke="#A78BFA" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-          <path d="M19.5 36H32.5" stroke="#A78BFA" stroke-width="3.5" stroke-linecap="round"/>
-          <path d="M39 44V22L45.5 34L52 22V44" stroke="#22D3EE" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <rect class="logo-bg" width="64" height="64" rx="14"/>
+          <rect class="logo-border" x="1.5" y="1.5" width="61" height="61" rx="12.5" stroke-width="2"/>
+          <path class="logo-accent" d="M32 10L51 20V24.5L32 14.5L13 24.5V20L32 10Z"/>
+          <path class="logo-ink" d="M23.5 26L32 16.5L40.5 26H35L32 22.2L29 26H23.5Z"/>
+          <path class="logo-accent-bright" d="M13 28.5V43.5L29.5 53V37.5H20.5V42L24.5 44V46.5L17.5 42.5V32.5L28 36V31L13 28.5Z"/>
+          <rect class="logo-muted" x="35" y="37" width="4.5" height="14" rx="1.5"/>
+          <rect class="logo-ink" x="41.5" y="33" width="4.5" height="18" rx="1.5"/>
+          <rect class="logo-accent-bright" x="48" y="29" width="4.5" height="22" rx="1.5"/>
         </svg>
         <span class="brand-copy">
-          <span class="brand-name">AGM Studio</span>
-          <span class="brand-tag mono">AI &bull; GROWTH &bull; WEB</span>
+          <span class="brand-name">AGM Lab</span>
+          <span class="brand-tag mono">AUTOMATE &bull; GROW &bull; MARKET</span>
         </span>
       </a>
 
@@ -56,7 +49,15 @@
       </nav>
 
       <div class="header-actions">
-        <a href="#contact" class="btn btn-primary btn-sm magnetic-btn header-cta">Launch Project</a>
+        <button type="button" id="themeToggle" class="theme-toggle" onclick="toggleTheme()" aria-label="Switch color theme" title="Switch Light / Dark theme">
+          <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+          </svg>
+          <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+        </button>
+        <a href="#contact" class="btn btn-primary btn-sm header-cta">Start Project</a>
         <button type="button" class="menu-toggle" onclick="toggleMobileMenu()" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobileDrawer">
           <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 7h16M4 12h16M4 17h16"/>
@@ -70,12 +71,12 @@
       <a href="#estimator" onclick="closeMobileMenu()">AI Scope Estimator</a>
       <a href="#process" onclick="closeMobileMenu()">6-Pillar Engine</a>
       <a href="#contact" onclick="closeMobileMenu()">Contact</a>
-      <a href="#contact" class="btn btn-primary btn-sm" onclick="closeMobileMenu()">Launch Project &rarr;</a>
+      <a href="#contact" class="btn btn-primary btn-sm" onclick="closeMobileMenu()">Start a Project &rarr;</a>
     </div>
   </header>
 
   <main id="top">
-    <!-- Hero Section with Interactive 3D Neural Lattice Canvas -->
+    <!-- Hero Section with Subtle Architectural Neural Canvas -->
     <section class="hero">
       <canvas id="neuralCanvas" class="neural-canvas" aria-hidden="true"></canvas>
       <div class="hero-vignette" aria-hidden="true"></div>
@@ -84,69 +85,68 @@
         <div class="hero-copy">
           <div class="eyebrow gsap-hero">
             <span class="pulse-dot"></span>
-            <span class="mono">AGM STUDIO &middot; AI, GROWTH &amp; MARKETING</span>
+            <span class="mono">AGM LAB &middot; YOUR AI GROWTH MARKETING PARTNER</span>
           </div>
 
           <h1 class="gsap-hero">
-            Engineering <span class="gradient-text">AI Products</span>,
-            Web Platforms &amp; <span class="cyan-text">Growth Engines</span>.
+            Build With <span class="accent-text">AI</span>.
+            Scale Your <span class="accent-text">Growth</span> &amp; Marketing.
           </h1>
 
           <p class="hero-lead gsap-hero">
-            We turn complex ideas into high-velocity web software, autonomous AI workflows,
-            and measurable acquisition funnels &mdash; delivered with strict 6-Pillar engineering discipline.
+            AGM Lab helps founders and teams engineer production web software, automate operations with AI, and run high-converting digital marketing &mdash; executed cleanly through our 6-Pillar framework.
           </p>
 
           <div class="hero-cta-row gsap-hero">
-            <a href="#contact" class="btn btn-primary magnetic-btn">Start Your Build &rarr;</a>
-            <a href="#estimator" class="btn btn-ghost">Interactive Scope Estimator</a>
+            <a href="#contact" class="btn btn-primary">Start Your Project &rarr;</a>
+            <a href="#estimator" class="btn btn-ghost">Scope Estimator</a>
           </div>
 
           <div class="hero-metrics gsap-hero">
             <div class="metric-item">
-              <div class="metric-value mono"><span data-counter="14" data-suffix="+">14+</span> Yrs</div>
+              <div class="metric-value mono">14+ Yrs</div>
               <div class="metric-label">Production Engineering</div>
             </div>
             <div class="metric-item">
-              <div class="metric-value mono"><span data-counter="6" data-suffix="">6</span> Pillars</div>
+              <div class="metric-value mono">6 Pillars</div>
               <div class="metric-label">Structured QA Flow</div>
             </div>
             <div class="metric-item">
-              <div class="metric-value mono">&lt;<span data-counter="35" data-suffix="ms">35ms</span></div>
+              <div class="metric-value mono">&lt;35ms</div>
               <div class="metric-label">Global Edge Delivery</div>
             </div>
           </div>
         </div>
 
-        <!-- Interactive Obsidian Terminal / Telemetry Card -->
-        <aside class="hero-visual gsap-hero bento-spotlight tilt-card" aria-label="Live Studio Telemetry">
+        <!-- Architectural Studio Telemetry Card -->
+        <aside class="hero-visual gsap-hero surface-card bento-spotlight" aria-label="Live Studio Telemetry">
           <div class="spotlight-layer"></div>
           <div class="terminal-bar">
             <div class="terminal-dots">
               <span></span><span></span><span></span>
             </div>
-            <span class="mono terminal-title">agm-engine // production-pipeline</span>
-            <span class="status-pill mono">LIVE</span>
+            <span class="mono terminal-title">agm-lab // delivery-pipeline</span>
+            <span class="status-pill mono">ACTIVE</span>
           </div>
 
           <div class="terminal-body">
             <div class="pipeline-row">
-              <span class="mono pipe-key">01. CORE STACK</span>
-              <span class="pipe-val">Next.js &bull; React &bull; Python &bull; Edge</span>
+              <span class="mono pipe-key">A &middot; AI SYSTEMS</span>
+              <span class="pipe-val">Autonomous Agents &bull; RAG &bull; Automation</span>
             </div>
             <div class="pipeline-row">
-              <span class="mono pipe-key">02. AI RUNTIME</span>
-              <span class="pipe-val accent-v">Autonomous Agents &bull; RAG &bull; MCP</span>
+              <span class="mono pipe-key">G &middot; GROWTH ARCHITECTURE</span>
+              <span class="pipe-val">Next.js &bull; SaaS Platforms &bull; Edge APIs</span>
             </div>
             <div class="pipeline-row">
-              <span class="mono pipe-key">03. GROWTH LOOP</span>
-              <span class="pipe-val accent-c">Technical SEO &bull; Paid Funnels &bull; CRM</span>
+              <span class="mono pipe-key">M &middot; MARKETING ENGINE</span>
+              <span class="pipe-val">Technical SEO &bull; Paid Funnels &bull; CRM</span>
             </div>
 
             <div class="neural-pulse-box">
               <div class="pulse-header">
-                <span class="mono">6-PILLAR EXECUTION PULSE</span>
-                <span class="mono pulse-state" id="livePillarLabel">Pillar 01 &rarr; Plan</span>
+                <span class="mono pulse-title">6-PILLAR PULSE</span>
+                <span class="mono pulse-state" id="livePillarLabel">01 &middot; Plan</span>
               </div>
               <div class="pulse-bars" aria-hidden="true">
                 <span class="pbar active"></span>
@@ -167,100 +167,94 @@
       </div>
     </section>
 
-    <!-- Infinite Tech & AI Stack Marquee -->
+    <!-- Quiet Architectural Tech Marquee -->
     <section class="marquee-band" aria-label="Technology Stack">
       <div class="marquee-track">
         <div class="marquee-group">
           <span>Next.js &amp; React</span><span>&bull;</span>
-          <span>GSAP Motion</span><span>&bull;</span>
-          <span>Three.js / WebGL</span><span>&bull;</span>
           <span>LLM Agents &amp; MCP</span><span>&bull;</span>
           <span>RAG Knowledge Pipelines</span><span>&bull;</span>
           <span>TypeScript</span><span>&bull;</span>
           <span>Python FastAPI</span><span>&bull;</span>
           <span>Firebase &amp; Cloudflare Edge</span><span>&bull;</span>
-          <span>Technical SEO &amp; Growth</span><span>&bull;</span>
+          <span>Technical SEO &amp; Funnels</span><span>&bull;</span>
+          <span>6-Pillar QA</span><span>&bull;</span>
         </div>
         <div class="marquee-group" aria-hidden="true">
           <span>Next.js &amp; React</span><span>&bull;</span>
-          <span>GSAP Motion</span><span>&bull;</span>
-          <span>Three.js / WebGL</span><span>&bull;</span>
           <span>LLM Agents &amp; MCP</span><span>&bull;</span>
           <span>RAG Knowledge Pipelines</span><span>&bull;</span>
           <span>TypeScript</span><span>&bull;</span>
           <span>Python FastAPI</span><span>&bull;</span>
           <span>Firebase &amp; Cloudflare Edge</span><span>&bull;</span>
-          <span>Technical SEO &amp; Growth</span><span>&bull;</span>
+          <span>Technical SEO &amp; Funnels</span><span>&bull;</span>
+          <span>6-Pillar QA</span><span>&bull;</span>
         </div>
       </div>
     </section>
 
-    <!-- Modular Asymmetric Bento Grid Capabilities -->
+    <!-- Modular Capabilities Bento Grid -->
     <section id="bento" class="section">
       <div class="container">
-        <div class="section-head gsap-reveal">
-          <div class="section-kicker mono">CORE CAPABILITIES</div>
+        <div class="section-head">
+          <div class="section-kicker mono">CAPABILITIES</div>
           <h2>Built Like Modern Product Infrastructure</h2>
-          <p>Three tightly coupled disciplines engineered together so your product looks extraordinary, runs autonomously, and converts traffic.</p>
+          <p>Three disciplines engineered together so your product ships cleanly, automates busywork, and brings measurable leads.</p>
         </div>
 
         <div class="bento-grid">
-          <!-- Featured 2x2 Bento Card: AI Product Development -->
-          <article class="bento-card bento-span-2 bento-tall bento-spotlight tilt-card gsap-bento">
+          <article class="bento-card bento-span-2 bento-tall surface-card bento-spotlight gsap-bento">
             <div class="spotlight-layer"></div>
             <div class="bento-badge mono">01 // AI PRODUCT DEVELOPMENT</div>
             <h3>Custom AI Agents, Copilots &amp; Workflow Automation</h3>
             <p>
-              We design and ship production AI systems connected directly to your business knowledge base, APIs, WhatsApp/email channels, and internal tools &mdash; with strict guardrails and latency tuning.
+              We design and ship production AI systems connected directly to your knowledge base, APIs, WhatsApp/email channels, and internal tools &mdash; with strict reliability guardrails and cost controls.
             </p>
             <div class="bento-feature-chips">
               <span class="chip">Autonomous Agents</span>
               <span class="chip">RAG Vector Search</span>
               <span class="chip">MCP Tool Servers</span>
-              <span class="chip">Voice &amp; Chat Concierges</span>
+              <span class="chip">Support &amp; Lead Assistants</span>
             </div>
             <div class="bento-bottom-bar">
-              <span class="mono sub-note">Zero hype &mdash; measurable operational ROI</span>
+              <span class="mono sub-note">Built for measurable operational ROI</span>
               <button type="button" class="text-action" onclick="selectServiceForBrief('AI Product Development')">Scope an AI Build &rarr;</button>
             </div>
           </article>
 
-          <!-- 1x1 Bento Card: Web Development -->
-          <article class="bento-card bento-spotlight tilt-card gsap-bento">
+          <article class="bento-card surface-card bento-spotlight gsap-bento">
             <div class="spotlight-layer"></div>
-            <div class="bento-badge mono cyan">02 // WEB PLATFORMS</div>
+            <div class="bento-badge mono">02 // WEB PLATFORMS</div>
             <h3>High-Speed Modern Web &amp; SaaS</h3>
             <p>
-              Interactive 60fps interfaces, SaaS dashboards, custom APIs, and responsive mobile-first design engineered for speed and clarity.
+              Production web applications, dashboards, custom APIs, and responsive mobile experiences built for speed, clarity, and security.
             </p>
             <div class="bento-bottom-bar">
               <button type="button" class="text-action" onclick="selectServiceForBrief('Web Development')">Build a Web App &rarr;</button>
             </div>
           </article>
 
-          <!-- 1x1 Bento Card: Digital Growth Marketing -->
-          <article class="bento-card bento-spotlight tilt-card gsap-bento">
+          <article class="bento-card surface-card bento-spotlight gsap-bento">
             <div class="spotlight-layer"></div>
-            <div class="bento-badge mono pink">03 // DIGITAL MARKETING</div>
-            <h3>Growth Funnels, SEO &amp; Lead Automation</h3>
+            <div class="bento-badge mono">03 // DIGITAL MARKETING</div>
+            <h3>Growth Funnels, SEO &amp; Lead Systems</h3>
             <p>
-              Conversion-first landing systems, Core Web Vitals optimization, schema indexing, and automated CRM lead routing across Meta &amp; Google.
+              Conversion-focused landing architecture, Core Web Vitals tuning, schema SEO, and automated CRM lead capture across search and paid channels.
             </p>
             <div class="bento-bottom-bar">
-              <button type="button" class="text-action" onclick="selectServiceForBrief('Digital Marketing')">Scale Growth &rarr;</button>
+              <button type="button" class="text-action" onclick="selectServiceForBrief('Digital Marketing')">Scale Marketing &rarr;</button>
             </div>
           </article>
 
-          <!-- Wide Accent Card: Full-Stack Launch -->
-          <article class="bento-card bento-span-2 bento-gradient bento-spotlight gsap-bento">
+          <article class="bento-card bento-span-2 surface-card bento-accent-surface bento-spotlight gsap-bento">
             <div class="spotlight-layer"></div>
             <div class="wide-card-inner">
               <div>
                 <div class="bento-badge mono">COMPLETE LAUNCH SYSTEM</div>
-                <h3>Web + AI + Digital Growth Under One Roof</h3>
-                <p>No fragmented freelancers. One unified engineering &amp; marketing team taking you from architecture to live paying customers.</p>
+                <h3>AI + Web Engineering + Marketing Under One Partner</h3>
+                <p>No fragmented agencies. One accountable lab taking your product from architecture to live customer acquisition.</p>
               </div>
-              <button type="button" class="btn btn-primary magnetic-btn" onclick="selectServiceForBrief('Full-Stack Launch (Web + AI + Growth)')">Book Full Launch &rarr;</button>
+              <button type="button" class="btn btn-primary" onclick="selectServiceForBrief('Full-Stack Launch (Web + AI + Growth)')">Book Full Launch &rarr;</button>
             </div>
           </article>
         </div>
@@ -270,12 +264,12 @@
     <!-- Interactive AI Scope Estimator -->
     <section id="estimator" class="section">
       <div class="container">
-        <div class="scope-panel bento-spotlight gsap-reveal">
+        <div class="scope-panel surface-card bento-spotlight">
           <div class="spotlight-layer"></div>
           <div class="scope-header">
             <div>
-              <div class="section-kicker mono">INTERACTIVE ROADMAP</div>
-              <h2>Preview Your Build Scope in Seconds</h2>
+              <div class="section-kicker mono">SCOPE ESTIMATOR</div>
+              <h2>Preview Your Build Roadmap</h2>
             </div>
             <div class="scope-tabs" role="tablist" aria-label="Project Type Selector">
               <button type="button" class="scope-tab active" data-scope="ai" onclick="selectScope('ai')">AI Product</button>
@@ -288,12 +282,12 @@
           <div class="scope-body">
             <div class="scope-meta">
               <span class="pill mono" id="scopeTimeline">Est. Delivery: 2–5 Weeks</span>
-              <span class="pill cyan mono" id="scopeFocus">AI Agent &amp; LLM Product</span>
+              <span class="pill pill-accent mono" id="scopeFocus">AI Agent &amp; LLM Product</span>
             </div>
             <ul id="scopeList" class="scope-list"></ul>
             <div class="scope-footer">
               <span class="mono hint-text">Selecting a track pre-fills your project brief below.</span>
-              <a href="#contact" class="btn btn-primary btn-sm magnetic-btn">Customize This Scope &rarr;</a>
+              <a href="#contact" class="btn btn-primary btn-sm">Customize This Scope &rarr;</a>
             </div>
           </div>
         </div>
@@ -303,44 +297,44 @@
     <!-- 6-Pillar Delivery Process -->
     <section id="process" class="section">
       <div class="container">
-        <div class="section-head gsap-reveal">
-          <div class="section-kicker mono">OUR METHODOLOGY</div>
+        <div class="section-head">
+          <div class="section-kicker mono">METHODOLOGY</div>
           <h2>The 6-Pillar Delivery Engine</h2>
-          <p>Click any pillar below to inspect how AGM Studio keeps every sprint predictable, verified, and production-safe.</p>
+          <p>Select any pillar below to inspect how AGM Lab keeps every project predictable, verified, and production-ready.</p>
         </div>
 
         <div class="pillar-grid">
-          <button type="button" class="pillar-card active bento-spotlight gsap-pillar" data-pillar="1" onclick="selectPillar(1)">
+          <button type="button" class="pillar-card active surface-card bento-spotlight gsap-pillar" data-pillar="1" onclick="selectPillar(1)">
             <div class="spotlight-layer"></div>
             <span class="pillar-num mono">01</span>
             <h4>Plan</h4>
             <p>Architecture, KPIs &amp; user flows</p>
           </button>
-          <button type="button" class="pillar-card bento-spotlight gsap-pillar" data-pillar="2" onclick="selectPillar(2)">
+          <button type="button" class="pillar-card surface-card bento-spotlight gsap-pillar" data-pillar="2" onclick="selectPillar(2)">
             <div class="spotlight-layer"></div>
             <span class="pillar-num mono">02</span>
             <h4>Create Tasks</h4>
             <p>Atomic milestone ledger</p>
           </button>
-          <button type="button" class="pillar-card bento-spotlight gsap-pillar" data-pillar="3" onclick="selectPillar(3)">
+          <button type="button" class="pillar-card surface-card bento-spotlight gsap-pillar" data-pillar="3" onclick="selectPillar(3)">
             <div class="spotlight-layer"></div>
             <span class="pillar-num mono">03</span>
             <h4>Execute</h4>
             <p>Modular code &amp; AI sprints</p>
           </button>
-          <button type="button" class="pillar-card bento-spotlight gsap-pillar" data-pillar="4" onclick="selectPillar(4)">
+          <button type="button" class="pillar-card surface-card bento-spotlight gsap-pillar" data-pillar="4" onclick="selectPillar(4)">
             <div class="spotlight-layer"></div>
             <span class="pillar-num mono">04</span>
             <h4>Review</h4>
             <p>UX, security &amp; copy audit</p>
           </button>
-          <button type="button" class="pillar-card bento-spotlight gsap-pillar" data-pillar="5" onclick="selectPillar(5)">
+          <button type="button" class="pillar-card surface-card bento-spotlight gsap-pillar" data-pillar="5" onclick="selectPillar(5)">
             <div class="spotlight-layer"></div>
             <span class="pillar-num mono">05</span>
             <h4>QA Test</h4>
             <p>Desktop + mobile verification</p>
           </button>
-          <button type="button" class="pillar-card bento-spotlight gsap-pillar" data-pillar="6" onclick="selectPillar(6)">
+          <button type="button" class="pillar-card surface-card bento-spotlight gsap-pillar" data-pillar="6" onclick="selectPillar(6)">
             <div class="spotlight-layer"></div>
             <span class="pillar-num mono">06</span>
             <h4>Deploy</h4>
@@ -348,7 +342,7 @@
           </button>
         </div>
 
-        <div class="pillar-inspector bento-spotlight gsap-reveal">
+        <div class="pillar-inspector surface-card bento-spotlight">
           <div class="spotlight-layer"></div>
           <div class="mono inspector-kicker" id="pillarDetailTitle">Pillar 01 &middot; Plan</div>
           <p id="pillarDetailText">We align business goals, target audience, architecture, and success KPIs before writing a single line of code.</p>
@@ -359,17 +353,17 @@
     <!-- Contact / Project Brief -->
     <section id="contact" class="section">
       <div class="container">
-        <div class="section-head gsap-reveal">
-          <div class="section-kicker mono">START A CONVERSATION</div>
-          <h2>Ready to Ship Something Exceptional?</h2>
-          <p>Send your brief directly or copy our email &mdash; we reply within 24 hours with a concrete 6-pillar roadmap.</p>
+        <div class="section-head">
+          <div class="section-kicker mono">WORK WITH US</div>
+          <h2>Tell Us What You're Building</h2>
+          <p>Send your brief below &mdash; we respond within 24 hours with a concrete 6-pillar roadmap and timeline.</p>
         </div>
 
         <div class="contact-grid">
-          <div class="contact-card bento-spotlight gsap-reveal">
+          <div class="contact-card surface-card bento-spotlight">
             <div class="spotlight-layer"></div>
             <h3>Direct Studio Channels</h3>
-            <p class="muted-copy">Work directly with founder-led engineering &mdash; no agency middlemen.</p>
+            <p class="muted-copy">Partner directly with founder-led engineering &amp; growth strategy.</p>
 
             <div class="contact-row">
               <div class="contact-label mono">EMAIL</div>
@@ -379,16 +373,16 @@
               </div>
             </div>
             <div class="contact-row">
-              <div class="contact-label mono">STUDIO LOCATION</div>
+              <div class="contact-label mono">BASE &amp; COVERAGE</div>
               <div class="contact-value">Bhopal, India &middot; Global Remote Delivery</div>
             </div>
             <div class="contact-row">
-              <div class="contact-label mono">LIVE DOMAIN</div>
+              <div class="contact-label mono">LIVE WEBSITE</div>
               <div class="contact-value mono">https://agmlab.web.app</div>
             </div>
           </div>
 
-          <form class="contact-card bento-spotlight gsap-reveal" onsubmit="handleBriefSubmit(event)">
+          <form class="contact-card surface-card bento-spotlight" onsubmit="handleBriefSubmit(event)">
             <div class="spotlight-layer"></div>
             <div class="form-grid">
               <div class="field">
@@ -410,11 +404,11 @@
               </div>
               <div class="field field-full">
                 <label for="clientDetails">Project Goals &amp; Details</label>
-                <textarea id="clientDetails" rows="4" placeholder="Tell us what you're building, timeline, or growth targets..." required></textarea>
+                <textarea id="clientDetails" rows="4" placeholder="Describe what you're building, timeline, or growth targets..." required></textarea>
               </div>
             </div>
             <div class="form-actions">
-              <button type="submit" class="btn btn-primary magnetic-btn">Send Project Brief &rarr;</button>
+              <button type="submit" class="btn btn-primary">Send Project Brief &rarr;</button>
               <button type="button" class="btn btn-ghost" onclick="copyBriefText()">Copy Brief</button>
             </div>
           </form>
@@ -425,7 +419,7 @@
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <div>&copy; 2026 AGM Studio &middot; Founded by Vivek Debnath. All rights reserved.</div>
+      <div>&copy; 2026 AGM Lab &middot; Your AI Growth Marketing Partner &middot; Founded by Vivek Debnath.</div>
       <div class="footer-links">
         <a href="#bento">Capabilities</a>
         <a href="#estimator">AI Scope</a>
@@ -435,7 +429,6 @@
     </div>
   </footer>
 
-  <!-- GSAP + ScrollTrigger for 60fps Choreography -->
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
   <script src="/app.js" defer></script>

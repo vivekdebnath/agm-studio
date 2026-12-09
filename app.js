@@ -1,4 +1,4 @@
-// AGM Studio — Obsidian 3D Neural Lattice + Bento Spotlight + GSAP Motion Controller
+// AGM Lab — Executive Architecture, Theme Switcher, Zero-Flicker Telemetry & Neural Canvas
 
 const SCOPE_PRESETS = {
   ai: {
@@ -7,7 +7,7 @@ const SCOPE_PRESETS = {
     items: [
       "Custom autonomous AI agents, RAG knowledge search & MCP tool integrations",
       "Multi-step workflow automation with human-in-the-loop approvals",
-      "Strict guardrails, latency optimization & API cost telemetry"
+      "Strict reliability guardrails, latency tuning & API cost telemetry"
     ],
     serviceValue: "AI Product Development"
   },
@@ -15,9 +15,9 @@ const SCOPE_PRESETS = {
     timeline: "Est. Delivery: 2–4 Weeks",
     focus: "Production Web & SaaS",
     items: [
-      "Custom Next.js / React frontend with 60fps interactive motion",
-      "Scalable APIs, auth, database modeling & edge deployment",
-      "Core Web Vitals optimization, schema SEO & real-time analytics"
+      "Custom Next.js / React frontend engineered for crisp responsive UX",
+      "Scalable APIs, auth, database modeling & global edge deployment",
+      "Core Web Vitals optimization, schema SEO & conversion tracking"
     ],
     serviceValue: "Web Development"
   },
@@ -25,9 +25,9 @@ const SCOPE_PRESETS = {
     timeline: "Est. Delivery: 1–3 Weeks",
     focus: "Growth Funnels & Acquisition",
     items: [
-      "High-converting landing architecture & interactive lead magnets",
-      "Technical SEO structure, indexing & conversion event tracking",
-      "Meta / Google Ads landing optimization & automated CRM handoff"
+      "Conversion-focused landing architecture & interactive lead flows",
+      "Technical SEO structure, indexing & search attribution",
+      "Meta / Google campaign landing pages & automated CRM handoff"
     ],
     serviceValue: "Digital Marketing"
   },
@@ -54,7 +54,7 @@ const PILLAR_DETAILS = {
   },
   3: {
     title: "Pillar 03 · Execute",
-    text: "Modular engineering & AI sprints ship clean, maintainable components with zero dead code or bloat."
+    text: "Modular engineering & AI sprints ship clean, maintainable components with zero bloat or duplicated logic."
   },
   4: {
     title: "Pillar 04 · Review",
@@ -62,13 +62,26 @@ const PILLAR_DETAILS = {
   },
   5: {
     title: "Pillar 05 · QA Test",
-    text: "End-to-end verification across Desktop (1440px) and Mobile (390px) ensures smooth 60fps motion and zero regressions."
+    text: "End-to-end verification across Desktop (1440px) and Mobile (390px) ensures smooth layout stability and zero regressions."
   },
   6: {
     title: "Pillar 06 · Deploy",
     text: "Zero-downtime global edge deployment with HTTPS, indexing, performance telemetry, and live monitoring."
   }
 };
+
+function applyTheme(theme) {
+  const next = theme === "light" ? "light" : "dark";
+  document.documentElement.setAttribute("data-theme", next);
+  const meta = document.getElementById("themeColorMeta");
+  if (meta) meta.setAttribute("content", next === "light" ? "#FAF9F6" : "#090A0C");
+  try { localStorage.setItem("agm_theme", next); } catch (_) {}
+}
+
+function toggleTheme() {
+  const current = document.documentElement.getAttribute("data-theme") || "dark";
+  applyTheme(current === "dark" ? "light" : "dark");
+}
 
 function showToast(msg) {
   const el = document.getElementById("toast");
@@ -119,7 +132,7 @@ function selectServiceForBrief(serviceName) {
   const contact = document.getElementById("contact");
   if (contact) contact.scrollIntoView({ behavior: "smooth" });
   const nameInput = document.getElementById("clientName");
-  if (nameInput) setTimeout(() => nameInput.focus(), 420);
+  if (nameInput) setTimeout(() => nameInput.focus(), 400);
 }
 
 function selectPillar(num) {
@@ -161,7 +174,7 @@ function buildInquirySummary() {
     contact,
     service,
     details,
-    subject: `[AGM Studio Inquiry] ${service} — ${name}`,
+    subject: `[AGM Lab Inquiry] ${service} — ${name}`,
     body: [
       `Client Name: ${name}`,
       `Email / WhatsApp: ${contact}`,
@@ -192,7 +205,7 @@ function copyBriefText() {
   }
 }
 
-// 1. 3D-Projected Interactive Neural Lattice Canvas
+// 1. Subtle Architectural Neural Lattice (Adaptive to Light/Dark, restrained contrast)
 function initNeuralCanvas() {
   const canvas = document.getElementById("neuralCanvas");
   if (!canvas) return;
@@ -201,7 +214,7 @@ function initNeuralCanvas() {
 
   let width = 0;
   let height = 0;
-  const pointer = { x: 0, y: 0, targetX: 0, targetY: 0, active: false };
+  const pointer = { x: 0, y: 0, targetX: 0, targetY: 0 };
 
   function resize() {
     const hero = canvas.parentElement;
@@ -213,15 +226,15 @@ function initNeuralCanvas() {
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   }
 
-  const count = window.innerWidth < 680 ? 32 : 60;
+  const count = window.innerWidth < 680 ? 24 : 44;
   const nodes = Array.from({ length: count }, (_, i) => ({
     x: (Math.random() - 0.5) * 1.6,
     y: (Math.random() - 0.5) * 1.2,
-    z: Math.random() * 0.9 + 0.1,
-    vx: (Math.random() - 0.5) * 0.0014,
-    vy: (Math.random() - 0.5) * 0.0014,
-    vz: (Math.random() - 0.5) * 0.0008,
-    accent: i % 3 === 0 ? "cyan" : "violet"
+    z: Math.random() * 0.9 + 0.15,
+    vx: (Math.random() - 0.5) * 0.0009,
+    vy: (Math.random() - 0.5) * 0.0009,
+    vz: (Math.random() - 0.5) * 0.0005,
+    isAccent: i % 4 === 0
   }));
 
   const heroEl = canvas.parentElement;
@@ -229,18 +242,17 @@ function initNeuralCanvas() {
     const r = heroEl.getBoundingClientRect();
     pointer.targetX = ((e.clientX - r.left) / r.width - 0.5) * 2;
     pointer.targetY = ((e.clientY - r.top) / r.height - 0.5) * 2;
-    pointer.active = true;
   });
   heroEl.addEventListener("pointerleave", () => {
     pointer.targetX = 0;
     pointer.targetY = 0;
-    pointer.active = false;
   });
 
   function renderFrame() {
     ctx.clearRect(0, 0, width, height);
-    pointer.x += (pointer.targetX - pointer.x) * 0.06;
-    pointer.y += (pointer.targetY - pointer.y) * 0.06;
+    const isLight = document.documentElement.getAttribute("data-theme") === "light";
+    pointer.x += (pointer.targetX - pointer.x) * 0.05;
+    pointer.y += (pointer.targetY - pointer.y) * 0.05;
 
     const projected = nodes.map((n) => {
       if (!reducedMotion) {
@@ -251,23 +263,23 @@ function initNeuralCanvas() {
         if (n.y < -0.7 || n.y > 0.7) n.vy *= -1;
         if (n.z < 0.15 || n.z > 1.1) n.vz *= -1;
       }
-      const depth = 1.15 / (n.z + 0.35);
-      const px = width * 0.5 + (n.x - pointer.x * 0.14 * n.z) * width * 0.52 * depth;
-      const py = height * 0.5 + (n.y - pointer.y * 0.14 * n.z) * height * 0.58 * depth;
-      return { px, py, depth, accent: n.accent };
+      const depth = 1.1 / (n.z + 0.35);
+      const px = width * 0.5 + (n.x - pointer.x * 0.1 * n.z) * width * 0.52 * depth;
+      const py = height * 0.5 + (n.y - pointer.y * 0.1 * n.z) * height * 0.56 * depth;
+      return { px, py, depth, isAccent: n.isAccent };
     });
 
-    const maxDist = window.innerWidth < 680 ? 110 : 145;
+    const maxDist = window.innerWidth < 680 ? 105 : 138;
     for (let i = 0; i < projected.length; i++) {
       const a = projected[i];
       for (let j = i + 1; j < projected.length; j++) {
         const b = projected[j];
         const dist = Math.hypot(a.px - b.px, a.py - b.py);
         if (dist < maxDist) {
-          const alpha = (1 - dist / maxDist) * 0.32;
-          ctx.strokeStyle = a.accent === "cyan" || b.accent === "cyan"
-            ? `rgba(6, 182, 212, ${alpha})`
-            : `rgba(124, 58, 237, ${alpha})`;
+          const alpha = (1 - dist / maxDist) * (isLight ? 0.14 : 0.18);
+          ctx.strokeStyle = a.isAccent || b.isAccent
+            ? `rgba(13, 148, 136, ${alpha * 1.4})`
+            : (isLight ? `rgba(15, 23, 42, ${alpha})` : `rgba(244, 244, 245, ${alpha})`);
           ctx.lineWidth = 1;
           ctx.beginPath();
           ctx.moveTo(a.px, a.py);
@@ -278,8 +290,10 @@ function initNeuralCanvas() {
     }
 
     for (const p of projected) {
-      const radius = Math.max(1.2, Math.min(3.4, p.depth * 1.4));
-      ctx.fillStyle = p.accent === "cyan" ? "rgba(34, 211, 238, 0.85)" : "rgba(167, 139, 250, 0.85)";
+      const radius = Math.max(1.1, Math.min(2.6, p.depth * 1.2));
+      ctx.fillStyle = p.isAccent
+        ? "rgba(20, 184, 166, 0.72)"
+        : (isLight ? "rgba(15, 23, 42, 0.28)" : "rgba(244, 244, 245, 0.36)");
       ctx.beginPath();
       ctx.arc(p.px, p.py, radius, 0, Math.PI * 2);
       ctx.fill();
@@ -293,48 +307,27 @@ function initNeuralCanvas() {
   requestAnimationFrame(renderFrame);
 }
 
-// 2. Bento Spotlight + Subtle 3D Tilt + Magnetic Buttons
-function initInteractiveSurfaceEffects() {
+// 2. Subtle Spotlight on Cards (No bouncy tilt)
+function initSpotlightEffects() {
   if (window.matchMedia("(pointer: coarse)").matches) return;
-
   document.querySelectorAll(".bento-spotlight").forEach((card) => {
     card.addEventListener("pointermove", (e) => {
       const r = card.getBoundingClientRect();
       card.style.setProperty("--mx", `${e.clientX - r.left}px`);
       card.style.setProperty("--my", `${e.clientY - r.top}px`);
-
-      if (card.classList.contains("tilt-card")) {
-        const rx = ((e.clientY - r.top) / r.height - 0.5) * -4;
-        const ry = ((e.clientX - r.left) / r.width - 0.5) * 4;
-        card.style.transform = `perspective(900px) rotateX(${rx}deg) rotateY(${ry}deg) translateY(-2px)`;
-      }
     });
-
-    card.addEventListener("pointerleave", () => {
-      if (card.classList.contains("tilt-card")) card.style.transform = "";
-    });
-  });
-
-  document.querySelectorAll(".magnetic-btn").forEach((btn) => {
-    btn.addEventListener("pointermove", (e) => {
-      const r = btn.getBoundingClientRect();
-      const dx = (e.clientX - (r.left + r.width / 2)) * 0.16;
-      const dy = (e.clientY - (r.top + r.height / 2)) * 0.16;
-      btn.style.transform = `translate(${dx}px, ${dy}px)`;
-    });
-    btn.addEventListener("pointerleave", () => { btn.style.transform = ""; });
   });
 }
 
-// 3. Hero Telemetry Live 6-Pillar Pulse Loop
+// 3. Zero-Flicker Single-Line 6-Pillar Pulse Loop
 function initLiveTelemetryPulse() {
   const labels = [
-    "Pillar 01 → Plan",
-    "Pillar 02 → Tasks",
-    "Pillar 03 → Execute",
-    "Pillar 04 → Review",
-    "Pillar 05 → QA Test",
-    "Pillar 06 → Deploy"
+    "01 · Plan",
+    "02 · Tasks",
+    "03 · Execute",
+    "04 · Review",
+    "05 · QA Test",
+    "06 · Deploy"
   ];
   const labelEl = document.getElementById("livePillarLabel");
   const bars = document.querySelectorAll(".pulse-bars .pbar");
@@ -345,10 +338,10 @@ function initLiveTelemetryPulse() {
     step = (step + 1) % 6;
     labelEl.textContent = labels[step];
     bars.forEach((bar, idx) => bar.classList.toggle("active", idx <= step));
-  }, 1600);
+  }, 1800);
 }
 
-// 4. Scroll Progress + GSAP ScrollTrigger Choreography (safe progressive enhancement)
+// 4. Scroll Progress + Instant Crisp Entrance (Zero opacity:0 flash)
 function initMotionAndScroll() {
   const progressEl = document.getElementById("scrollProgress");
   window.addEventListener("scroll", () => {
@@ -358,47 +351,28 @@ function initMotionAndScroll() {
   }, { passive: true });
 
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  if (typeof window.gsap === "undefined") return;
+  if (typeof window.gsap === "undefined" || typeof window.ScrollTrigger === "undefined") return;
 
-  window.gsap.from(".gsap-hero", {
-    y: 22,
-    opacity: 0,
-    duration: 0.75,
-    stagger: 0.08,
-    ease: "power3.out",
-    clearProps: "transform,opacity"
+  window.gsap.registerPlugin(window.ScrollTrigger);
+  window.gsap.from(".gsap-bento", {
+    scrollTrigger: { trigger: ".bento-grid", start: "top 88%", once: true },
+    y: 16,
+    duration: 0.45,
+    stagger: 0.06,
+    ease: "power2.out",
+    clearProps: "transform"
   });
-
-  if (typeof window.ScrollTrigger !== "undefined") {
-    window.gsap.registerPlugin(window.ScrollTrigger);
-
-    window.gsap.from(".gsap-bento", {
-      scrollTrigger: { trigger: ".bento-grid", start: "top 86%", once: true },
-      y: 26,
-      opacity: 0,
-      duration: 0.65,
-      stagger: 0.09,
-      ease: "power2.out",
-      clearProps: "transform,opacity"
-    });
-
-    window.gsap.from(".gsap-pillar", {
-      scrollTrigger: { trigger: ".pillar-grid", start: "top 86%", once: true },
-      y: 20,
-      opacity: 0,
-      duration: 0.55,
-      stagger: 0.06,
-      ease: "power2.out",
-      clearProps: "transform,opacity"
-    });
-  }
 }
 
 document.addEventListener("DOMContentLoaded", () => {
+  try {
+    const saved = localStorage.getItem("agm_theme");
+    if (saved === "light" || saved === "dark") applyTheme(saved);
+  } catch (_) {}
   selectScope("ai");
   selectPillar(1);
   initNeuralCanvas();
-  initInteractiveSurfaceEffects();
+  initSpotlightEffects();
   initLiveTelemetryPulse();
   initMotionAndScroll();
 });
