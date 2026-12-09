@@ -1,11 +1,11 @@
-// AGM Lab — Executive Architecture, Theme Switcher, Zero-Flicker Telemetry & Neural Canvas
+// AGM Lab — Light-First Editorial Agency Controller
 
 const SCOPE_PRESETS = {
   ai: {
     timeline: "Est. Delivery: 2–5 Weeks",
     focus: "AI Agent & LLM Product",
     items: [
-      "Custom autonomous AI agents, RAG knowledge search & MCP tool integrations",
+      "Custom autonomous AI agents, RAG knowledge search & tool integrations",
       "Multi-step workflow automation with human-in-the-loop approvals",
       "Strict reliability guardrails, latency tuning & API cost telemetry"
     ],
@@ -71,16 +71,16 @@ const PILLAR_DETAILS = {
 };
 
 function applyTheme(theme) {
-  const next = theme === "light" ? "light" : "dark";
+  const next = theme === "dark" ? "dark" : "light";
   document.documentElement.setAttribute("data-theme", next);
   const meta = document.getElementById("themeColorMeta");
-  if (meta) meta.setAttribute("content", next === "light" ? "#FAF9F6" : "#090A0C");
-  try { localStorage.setItem("agm_theme", next); } catch (_) {}
+  if (meta) meta.setAttribute("content", next === "dark" ? "#0C0D11" : "#F8F7F4");
+  try { localStorage.setItem("agm_lab_theme", next); } catch (_) {}
 }
 
 function toggleTheme() {
-  const current = document.documentElement.getAttribute("data-theme") || "dark";
-  applyTheme(current === "dark" ? "light" : "dark");
+  const current = document.documentElement.getAttribute("data-theme") || "light";
+  applyTheme(current === "light" ? "dark" : "light");
 }
 
 function showToast(msg) {
@@ -205,144 +205,7 @@ function copyBriefText() {
   }
 }
 
-// 1. Subtle Architectural Neural Lattice (Adaptive to Light/Dark, restrained contrast)
-function initNeuralCanvas() {
-  const canvas = document.getElementById("neuralCanvas");
-  if (!canvas) return;
-  const ctx = canvas.getContext("2d");
-  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-  let width = 0;
-  let height = 0;
-  const pointer = { x: 0, y: 0, targetX: 0, targetY: 0 };
-
-  function resize() {
-    const hero = canvas.parentElement;
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    width = hero.clientWidth;
-    height = hero.clientHeight;
-    canvas.width = Math.max(1, Math.floor(width * dpr));
-    canvas.height = Math.max(1, Math.floor(height * dpr));
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  }
-
-  const count = window.innerWidth < 680 ? 24 : 44;
-  const nodes = Array.from({ length: count }, (_, i) => ({
-    x: (Math.random() - 0.5) * 1.6,
-    y: (Math.random() - 0.5) * 1.2,
-    z: Math.random() * 0.9 + 0.15,
-    vx: (Math.random() - 0.5) * 0.0009,
-    vy: (Math.random() - 0.5) * 0.0009,
-    vz: (Math.random() - 0.5) * 0.0005,
-    isAccent: i % 4 === 0
-  }));
-
-  const heroEl = canvas.parentElement;
-  heroEl.addEventListener("pointermove", (e) => {
-    const r = heroEl.getBoundingClientRect();
-    pointer.targetX = ((e.clientX - r.left) / r.width - 0.5) * 2;
-    pointer.targetY = ((e.clientY - r.top) / r.height - 0.5) * 2;
-  });
-  heroEl.addEventListener("pointerleave", () => {
-    pointer.targetX = 0;
-    pointer.targetY = 0;
-  });
-
-  function renderFrame() {
-    ctx.clearRect(0, 0, width, height);
-    const isLight = document.documentElement.getAttribute("data-theme") === "light";
-    pointer.x += (pointer.targetX - pointer.x) * 0.05;
-    pointer.y += (pointer.targetY - pointer.y) * 0.05;
-
-    const projected = nodes.map((n) => {
-      if (!reducedMotion) {
-        n.x += n.vx;
-        n.y += n.vy;
-        n.z += n.vz;
-        if (n.x < -0.9 || n.x > 0.9) n.vx *= -1;
-        if (n.y < -0.7 || n.y > 0.7) n.vy *= -1;
-        if (n.z < 0.15 || n.z > 1.1) n.vz *= -1;
-      }
-      const depth = 1.1 / (n.z + 0.35);
-      const px = width * 0.5 + (n.x - pointer.x * 0.1 * n.z) * width * 0.52 * depth;
-      const py = height * 0.5 + (n.y - pointer.y * 0.1 * n.z) * height * 0.56 * depth;
-      return { px, py, depth, isAccent: n.isAccent };
-    });
-
-    const maxDist = window.innerWidth < 680 ? 105 : 138;
-    for (let i = 0; i < projected.length; i++) {
-      const a = projected[i];
-      for (let j = i + 1; j < projected.length; j++) {
-        const b = projected[j];
-        const dist = Math.hypot(a.px - b.px, a.py - b.py);
-        if (dist < maxDist) {
-          const alpha = (1 - dist / maxDist) * (isLight ? 0.14 : 0.18);
-          ctx.strokeStyle = a.isAccent || b.isAccent
-            ? `rgba(13, 148, 136, ${alpha * 1.4})`
-            : (isLight ? `rgba(15, 23, 42, ${alpha})` : `rgba(244, 244, 245, ${alpha})`);
-          ctx.lineWidth = 1;
-          ctx.beginPath();
-          ctx.moveTo(a.px, a.py);
-          ctx.lineTo(b.px, b.py);
-          ctx.stroke();
-        }
-      }
-    }
-
-    for (const p of projected) {
-      const radius = Math.max(1.1, Math.min(2.6, p.depth * 1.2));
-      ctx.fillStyle = p.isAccent
-        ? "rgba(20, 184, 166, 0.72)"
-        : (isLight ? "rgba(15, 23, 42, 0.28)" : "rgba(244, 244, 245, 0.36)");
-      ctx.beginPath();
-      ctx.arc(p.px, p.py, radius, 0, Math.PI * 2);
-      ctx.fill();
-    }
-
-    if (!reducedMotion) requestAnimationFrame(renderFrame);
-  }
-
-  window.addEventListener("resize", resize);
-  resize();
-  requestAnimationFrame(renderFrame);
-}
-
-// 2. Subtle Spotlight on Cards (No bouncy tilt)
-function initSpotlightEffects() {
-  if (window.matchMedia("(pointer: coarse)").matches) return;
-  document.querySelectorAll(".bento-spotlight").forEach((card) => {
-    card.addEventListener("pointermove", (e) => {
-      const r = card.getBoundingClientRect();
-      card.style.setProperty("--mx", `${e.clientX - r.left}px`);
-      card.style.setProperty("--my", `${e.clientY - r.top}px`);
-    });
-  });
-}
-
-// 3. Zero-Flicker Single-Line 6-Pillar Pulse Loop
-function initLiveTelemetryPulse() {
-  const labels = [
-    "01 · Plan",
-    "02 · Tasks",
-    "03 · Execute",
-    "04 · Review",
-    "05 · QA Test",
-    "06 · Deploy"
-  ];
-  const labelEl = document.getElementById("livePillarLabel");
-  const bars = document.querySelectorAll(".pulse-bars .pbar");
-  if (!labelEl || !bars.length) return;
-
-  let step = 0;
-  setInterval(() => {
-    step = (step + 1) % 6;
-    labelEl.textContent = labels[step];
-    bars.forEach((bar, idx) => bar.classList.toggle("active", idx <= step));
-  }, 1800);
-}
-
-// 4. Scroll Progress + Instant Crisp Entrance (Zero opacity:0 flash)
-function initMotionAndScroll() {
+function initScrollEffects() {
   const progressEl = document.getElementById("scrollProgress");
   window.addEventListener("scroll", () => {
     if (!progressEl) return;
@@ -356,7 +219,7 @@ function initMotionAndScroll() {
   window.gsap.registerPlugin(window.ScrollTrigger);
   window.gsap.from(".gsap-bento", {
     scrollTrigger: { trigger: ".bento-grid", start: "top 88%", once: true },
-    y: 16,
+    y: 14,
     duration: 0.45,
     stagger: 0.06,
     ease: "power2.out",
@@ -366,13 +229,10 @@ function initMotionAndScroll() {
 
 document.addEventListener("DOMContentLoaded", () => {
   try {
-    const saved = localStorage.getItem("agm_theme");
-    if (saved === "light" || saved === "dark") applyTheme(saved);
+    const saved = localStorage.getItem("agm_lab_theme");
+    if (saved === "dark" || saved === "light") applyTheme(saved);
   } catch (_) {}
   selectScope("ai");
   selectPillar(1);
-  initNeuralCanvas();
-  initSpotlightEffects();
-  initLiveTelemetryPulse();
-  initMotionAndScroll();
+  initScrollEffects();
 });

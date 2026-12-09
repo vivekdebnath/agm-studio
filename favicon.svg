@@ -1,13 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
-  <rect width="64" height="64" rx="14" fill="#090A0C"/>
-  <rect x="1.5" y="1.5" width="61" height="61" rx="12.5" stroke="#272A30" stroke-width="2"/>
-  <!-- Top A Apex -->
-  <path d="M32 10L51 20V24.5L32 14.5L13 24.5V20L32 10Z" fill="#0D9488"/>
-  <path d="M23.5 26L32 16.5L40.5 26H35L32 22.2L29 26H23.5Z" fill="#F4F4F5"/>
-  <!-- Left Curved G Growth Loop Arrow -->
-  <path d="M13 28.5V43.5L29.5 53V37.5H20.5V42L24.5 44V46.5L17.5 42.5V32.5L28 36V31L13 28.5Z" fill="#14B8A6"/>
-  <!-- Right 3-Pillar M -->
-  <rect x="35" y="37" width="4.5" height="14" rx="1.5" fill="#94A3B8"/>
-  <rect x="41.5" y="33" width="4.5" height="18" rx="1.5" fill="#E2E8F0"/>
-  <rect x="48" y="29" width="4.5" height="22" rx="1.5" fill="#14B8A6"/>
+  <rect width="64" height="64" rx="16" fill="#111318"/>
+  <rect x="16" y="34" width="7.5" height="14" rx="3.75" fill="#A5B4FC"/>
+  <rect x="28.25" y="24" width="7.5" height="24" rx="3.75" fill="#6366F1"/>
+  <rect x="40.5" y="15" width="7.5" height="33" rx="3.75" fill="#FFFFFF"/>
 </svg>
