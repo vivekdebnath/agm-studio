@@ -615,7 +615,7 @@ h2 .serif-accent { font-size: 1.08em; }
   justify-content: space-between;
   margin-bottom: 12px;
 }
-.j-step { font-size: 0.74rem; font-weight: 600; color: var(--accent); transition: background-color 0.25s ease; }
+.j-step { font-size: 0.74rem; font-weight: 600; color: var(--accent); transition: color 0.25s ease; }
 .j-time {
   font-size: 0.74rem;
   padding: 3px 9px;
@@ -667,7 +667,7 @@ h2 .serif-accent { font-size: 1.08em; }
   padding: 4px 9px;
   border-radius: 999px;
   white-space: nowrap;
-  transition: border-color 0.25s ease, color 0.25s ease, background-color 0.25s ease, transform 0.25s ease;
+  transition: border-color 0.25s ease, color 0.25s ease, transform 0.25s ease;
 }
 .mp-node.active {
   background-color: var(--accent-soft);
