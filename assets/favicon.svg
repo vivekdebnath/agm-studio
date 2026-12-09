@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <style>
+    .ink { fill: #111318; }
+    .acc { fill: #4338CA; }
+    @media (prefers-color-scheme: dark) {
+      .ink { fill: #F3F4F6; }
+      .acc { fill: #818CF8; }
+    }
+  </style>
+  <path class="ink" d="M11 49L19 32H27.5L19.5 49H11Z"/>
+  <path class="ink" d="M23.5 49L35 22H43.5L32 49H23.5Z"/>
+  <path class="acc" d="M36.5 49L50.5 14H56L45 49H36.5Z"/>
+  <circle class="acc" cx="53.5" cy="14" r="3"/>
+</svg>

@@ -10,11 +10,11 @@
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://agmlab.web.app/">
   <meta id="themeColorMeta" name="theme-color" content="#F8F7F4">
-  <link rel="icon" type="image/png" href="/assets/logo-light.png">
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg?v=9">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/styles.css?v=8">
+  <link rel="stylesheet" href="/styles.css?v=9">
 </head>
 <body>
   <div id="scrollProgress" class="scroll-progress" aria-hidden="true"></div>
@@ -25,8 +25,12 @@
     <div class="container header-inner">
       <a href="#top" class="brand-link" aria-label="AGM Lab Home">
         <span class="logo-frame">
-          <img src="/assets/logo-light.png" alt="AGM Lab Emblem" class="brand-logo logo-light">
-          <img src="/assets/logo-dark.png" alt="AGM Lab Emblem" class="brand-logo logo-dark">
+          <svg class="brand-mark" viewBox="8 9 50 44" fill="none" aria-hidden="true">
+            <path d="M11 49L19 32H27.5L19.5 49H11Z" fill="currentColor"/>
+            <path d="M23.5 49L35 22H43.5L32 49H23.5Z" fill="currentColor"/>
+            <path d="M36.5 49L50.5 14H56L45 49H36.5Z" fill="var(--accent)"/>
+            <circle cx="53.5" cy="14" r="3" fill="var(--accent)"/>
+          </svg>
         </span>
         <span class="brand-name">AGM Lab</span>
       </a>
@@ -456,6 +460,6 @@
 
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
-  <script src="/app.js?v=8" defer></script>
+  <script src="/app.js?v=9" defer></script>
 </body>
 </html>
