@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://agm.dpdns.org/sitemap.xml
+Sitemap: https://agmstudioai.web.app/sitemap.xml
