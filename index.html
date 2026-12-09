@@ -187,7 +187,7 @@
         </div>
 
         <div class="bento-grid">
-          <article class="bento-card bento-span-2 bento-tall surface-card spotlight-card anim-card">
+          <article class="bento-card bento-span-2 bento-tall surface-card spotlight-card tilt-card anim-card" data-live-card="ai">
             <div class="spotlight-layer"></div>
             <div>
               <div class="bento-badge">01 &middot; AI PRODUCT DEVELOPMENT</div>
@@ -195,6 +195,27 @@
               <p>
                 Practical AI systems tailored to your workflows &mdash; linking LLMs to your documents, databases, WhatsApp/email channels, and internal tools with strict reliability controls.
               </p>
+
+              <!-- Animated AI Agent Token & Workflow Micro-Preview -->
+              <div class="micro-preview ai-workflow-preview" aria-hidden="true">
+                <div class="mp-row">
+                  <span class="mp-node active">Prompt</span>
+                  <span class="mp-wire"><i></i></span>
+                  <span class="mp-node">RAG Index</span>
+                  <span class="mp-wire"><i></i></span>
+                  <span class="mp-node">CRM Action &check;</span>
+                </div>
+                <div class="mp-stream mono">
+                  <span class="mp-status-dot"></span>
+                  <span id="aiTokenLine">Agent: Qualifying inbound lead &rarr; synced</span>
+                </div>
+                <div class="mp-metrics mono">
+                  <div class="mp-metric"><span>Context</span><strong>RAG + SQL</strong></div>
+                  <div class="mp-metric"><span>Guardrails</span><strong>Schema Verified</strong></div>
+                  <div class="mp-metric"><span>Channels</span><strong>Web · WhatsApp</strong></div>
+                </div>
+              </div>
+
               <div class="bento-feature-chips">
                 <span class="chip">Autonomous Agents</span>
                 <span class="chip">RAG Knowledge Search</span>
@@ -208,7 +229,7 @@
             </div>
           </article>
 
-          <article class="bento-card surface-card spotlight-card anim-card">
+          <article class="bento-card surface-card spotlight-card tilt-card anim-card" data-live-card="web">
             <div class="spotlight-layer"></div>
             <div>
               <div class="bento-badge">02 &middot; WEB DEVELOPMENT</div>
@@ -216,13 +237,25 @@
               <p>
                 Responsive websites, client portals, and API-driven software engineered for speed, clarity, and conversion on every screen.
               </p>
+
+              <!-- Responsive Wireframe Morph Micro-Preview -->
+              <div class="micro-preview web-morph-preview" aria-hidden="true">
+                <div class="wm-frame">
+                  <div class="wm-bar"><span></span><span></span><span></span></div>
+                  <div class="wm-grid">
+                    <div class="wm-block"></div>
+                    <div class="wm-lines"><span></span><span></span></div>
+                  </div>
+                </div>
+                <span class="mono wm-badge">60fps &middot; Responsive</span>
+              </div>
             </div>
             <div class="bento-bottom-bar">
               <button type="button" class="text-action" onclick="selectServiceForBrief('Web Development')">Build a Web App &rarr;</button>
             </div>
           </article>
 
-          <article class="bento-card surface-card spotlight-card anim-card">
+          <article class="bento-card surface-card spotlight-card tilt-card anim-card" data-live-card="marketing">
             <div class="spotlight-layer"></div>
             <div>
               <div class="bento-badge">03 &middot; DIGITAL MARKETING</div>
@@ -230,13 +263,23 @@
               <p>
                 High-intent landing systems, technical SEO, and automated Meta/Google campaign funnels built to turn clicks into qualified calls.
               </p>
+
+              <!-- Animated SVG Conversion Curve Micro-Preview -->
+              <div class="micro-preview mkt-curve-preview" aria-hidden="true">
+                <svg class="mkt-svg" viewBox="0 0 220 48" fill="none">
+                  <path d="M8 40 C 52 38, 76 30, 114 24 C 150 18, 174 10, 212 6" stroke="var(--border-strong)" stroke-width="1.5" stroke-dasharray="3 3"/>
+                  <path class="mkt-draw-path" d="M8 40 C 52 38, 76 30, 114 24 C 150 18, 174 10, 212 6" stroke="var(--accent)" stroke-width="2.4" stroke-linecap="round"/>
+                  <circle class="mkt-peak-dot" cx="212" cy="6" r="4" fill="var(--accent)"/>
+                </svg>
+                <span class="mono wm-badge">SEO &middot; Ads &middot; CRM</span>
+              </div>
             </div>
             <div class="bento-bottom-bar">
               <button type="button" class="text-action" onclick="selectServiceForBrief('Digital Marketing')">Scale Marketing &rarr;</button>
             </div>
           </article>
 
-          <article class="bento-card bento-span-2 surface-card bento-accent-surface spotlight-card anim-card">
+          <article class="bento-card bento-span-2 surface-card bento-accent-surface spotlight-card tilt-card anim-card">
             <div class="spotlight-layer"></div>
             <div class="wide-card-inner">
               <div>
@@ -260,36 +303,41 @@
           <p>Simple, transparent milestones focused on what you get &mdash; backed internally by a strict 6-stage engineering &amp; QA review.</p>
         </div>
 
-        <div class="journey-grid">
-          <article class="journey-card surface-card spotlight-card anim-card">
-            <div class="spotlight-layer"></div>
-            <div class="j-top">
-              <span class="j-step mono">STEP 01</span>
-              <span class="j-time mono">Day 1–3</span>
-            </div>
-            <h3>Strategy &amp; Clear Scope</h3>
-            <p>We map your offer, audience, architecture, and KPIs &mdash; giving you a transparent timeline and milestone plan within 24 hours.</p>
-          </article>
+        <div class="journey-rail-wrap">
+          <div class="journey-rail" aria-hidden="true">
+            <div id="journeyProgressLine" class="journey-rail-fill"></div>
+          </div>
+          <div class="journey-grid">
+            <article class="journey-card surface-card spotlight-card tilt-card anim-card" data-step="1">
+              <div class="spotlight-layer"></div>
+              <div class="j-top">
+                <span class="j-step mono">STEP 01</span>
+                <span class="j-time mono">Day 1–3</span>
+              </div>
+              <h3>Strategy &amp; Clear Scope</h3>
+              <p>We map your offer, audience, architecture, and KPIs &mdash; giving you a transparent timeline and milestone plan within 24 hours.</p>
+            </article>
 
-          <article class="journey-card surface-card spotlight-card anim-card">
-            <div class="spotlight-layer"></div>
-            <div class="j-top">
-              <span class="j-step mono">STEP 02</span>
-              <span class="j-time mono">Weeks 1–3</span>
-            </div>
-            <h3>Build, Automate &amp; Verify</h3>
-            <p>We engineer your web app, AI workflows, and tracking &mdash; tested rigorously across mobile and desktop before a single user sees it.</p>
-          </article>
+            <article class="journey-card surface-card spotlight-card tilt-card anim-card" data-step="2">
+              <div class="spotlight-layer"></div>
+              <div class="j-top">
+                <span class="j-step mono">STEP 02</span>
+                <span class="j-time mono">Weeks 1–3</span>
+              </div>
+              <h3>Build, Automate &amp; Verify</h3>
+              <p>We engineer your web app, AI workflows, and tracking &mdash; tested rigorously across mobile and desktop before a single user sees it.</p>
+            </article>
 
-          <article class="journey-card surface-card spotlight-card anim-card">
-            <div class="spotlight-layer"></div>
-            <div class="j-top">
-              <span class="j-step mono">STEP 03</span>
-              <span class="j-time mono">Launch + Ongoing</span>
-            </div>
-            <h3>Launch &amp; Scale Growth</h3>
-            <p>Zero-downtime deployment, SEO indexing, and conversion funnel optimization so your product actively captures and nurtures leads.</p>
-          </article>
+            <article class="journey-card surface-card spotlight-card tilt-card anim-card" data-step="3">
+              <div class="spotlight-layer"></div>
+              <div class="j-top">
+                <span class="j-step mono">STEP 03</span>
+                <span class="j-time mono">Launch + Ongoing</span>
+              </div>
+              <h3>Launch &amp; Scale Growth</h3>
+              <p>Zero-downtime deployment, SEO indexing, and conversion funnel optimization so your product actively captures and nurtures leads.</p>
+            </article>
+          </div>
         </div>
       </div>
     </section>

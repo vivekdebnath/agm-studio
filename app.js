@@ -328,16 +328,33 @@ function initHeroCanvas() {
   requestAnimationFrame(frame);
 }
 
-// Spotlight + Magnetic CTA
+// Spotlight + 3D Card Tilt + Magnetic CTA
 function initInteractivePolish() {
   if (window.matchMedia("(pointer: coarse)").matches) return;
 
   document.querySelectorAll(".spotlight-card").forEach((card) => {
+    const isTilt = card.classList.contains("tilt-card");
     card.addEventListener("pointermove", (e) => {
       const r = card.getBoundingClientRect();
-      card.style.setProperty("--mx", `${e.clientX - r.left}px`);
-      card.style.setProperty("--my", `${e.clientY - r.top}px`);
+      const px = e.clientX - r.left;
+      const py = e.clientY - r.top;
+      card.style.setProperty("--mx", `${px}px`);
+      card.style.setProperty("--my", `${py}px`);
+
+      if (isTilt && r.width > 0 && r.height > 0) {
+        const nx = (px / r.width) - 0.5;
+        const ny = (py / r.height) - 0.5;
+        const rx = (-ny * 3.5).toFixed(2);
+        const ry = (nx * 3.5).toFixed(2);
+        card.style.transform = `perspective(900px) rotateX(${rx}deg) rotateY(${ry}deg) translateY(-4px)`;
+      }
     });
+
+    if (isTilt) {
+      card.addEventListener("pointerleave", () => {
+        card.style.transform = "";
+      });
+    }
   });
 
   document.querySelectorAll(".magnetic-btn").forEach((btn) => {
@@ -351,6 +368,89 @@ function initInteractivePolish() {
   });
 }
 
+// Live Discipline Micro-Previews (Hover on Desktop + Scroll In-View on Mobile)
+const AI_TOKEN_LINES = [
+  "Agent: Qualifying inbound lead → synced",
+  "RAG: Retrieved 4 SOP docs in 42ms",
+  "CRM: Booked discovery slot · #204"
+];
+
+function initDisciplineAnimations() {
+  const aiNodes = Array.from(document.querySelectorAll("[data-live-card='ai'] .mp-node"));
+  const aiLineEl = document.getElementById("aiTokenLine");
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  if (aiNodes.length && aiLineEl && !reducedMotion) {
+    let idx = 0;
+    setInterval(() => {
+      idx = (idx + 1) % aiNodes.length;
+      aiNodes.forEach((n, i) => n.classList.toggle("active", i === idx));
+      aiLineEl.textContent = AI_TOKEN_LINES[idx % AI_TOKEN_LINES.length];
+    }, 2200);
+  }
+
+  const liveCards = Array.from(document.querySelectorAll("[data-live-card]"));
+  if (!liveCards.length) return;
+
+  if (reducedMotion) {
+    liveCards.forEach((c) => c.classList.add("in-view"));
+    return;
+  }
+
+  function updateVisibleLiveCards() {
+    const vh = window.innerHeight || 800;
+    liveCards.forEach((card) => {
+      const r = card.getBoundingClientRect();
+      const visible = r.top < vh * 0.92 && r.bottom > vh * 0.08;
+      card.classList.toggle("in-view", visible);
+    });
+  }
+
+  if ("IntersectionObserver" in window) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => entry.target.classList.toggle("in-view", entry.isIntersecting));
+    }, { threshold: 0.08 });
+    liveCards.forEach((c) => io.observe(c));
+  }
+  window.addEventListener("scroll", updateVisibleLiveCards, { passive: true });
+  window.addEventListener("resize", updateVisibleLiveCards, { passive: true });
+  updateVisibleLiveCards();
+  requestAnimationFrame(updateVisibleLiveCards);
+}
+
+function initJourneyScrollRail() {
+  const wrap = document.querySelector(".journey-rail-wrap");
+  const railEl = document.getElementById("journeyProgressLine");
+  const journeySteps = Array.from(document.querySelectorAll(".journey-card[data-step]"));
+  if (!wrap || !railEl || !journeySteps.length) return;
+
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (reducedMotion) {
+    railEl.style.transform = "scaleX(1)";
+    journeySteps.forEach((s) => s.classList.add("step-lit"));
+    return;
+  }
+
+  function updateJourneyRail() {
+    const r = wrap.getBoundingClientRect();
+    const vh = window.innerHeight || 800;
+    const startY = vh * 0.88;
+    const endY = vh * 0.25;
+    const span = Math.max(1, (startY - endY) + r.height * 0.35);
+    const p = Math.max(0, Math.min(1, (startY - r.top) / span));
+    railEl.dataset.progress = p.toFixed(3);
+    railEl.style.transform = `scaleX(${p.toFixed(3)})`;
+    journeySteps.forEach((stepEl, i) => {
+      const threshold = i === 0 ? 0.05 : i === 1 ? 0.40 : 0.75;
+      stepEl.classList.toggle("step-lit", p >= threshold);
+    });
+  }
+
+  window.addEventListener("scroll", updateJourneyRail, { passive: true });
+  window.addEventListener("resize", updateJourneyRail, { passive: true });
+  updateJourneyRail();
+}
+
 // Animated Hero Counters + GSAP Scroll Choreography
 function initAnimationsAndCounters() {
   const progressEl = document.getElementById("scrollProgress");
@@ -359,6 +459,9 @@ function initAnimationsAndCounters() {
     const max = document.documentElement.scrollHeight - window.innerHeight;
     progressEl.style.width = max > 0 ? `${(window.scrollY / max) * 100}%` : "0%";
   }, { passive: true });
+
+  initDisciplineAnimations();
+  initJourneyScrollRail();
 
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
@@ -378,6 +481,7 @@ function initAnimationsAndCounters() {
   });
 
   if (typeof window.gsap === "undefined") return;
+
   window.gsap.from(".anim-hero", {
     y: 14,
     duration: 0.48,
@@ -388,7 +492,8 @@ function initAnimationsAndCounters() {
 
   if (typeof window.ScrollTrigger !== "undefined") {
     window.gsap.registerPlugin(window.ScrollTrigger);
-    window.gsap.from(".anim-card", {
+
+    window.gsap.from(".bento-grid .anim-card", {
       scrollTrigger: { trigger: ".bento-grid", start: "top 88%", once: true },
       y: 18,
       duration: 0.5,
@@ -396,6 +501,8 @@ function initAnimationsAndCounters() {
       ease: "power2.out",
       clearProps: "transform"
     });
+
+    window.ScrollTrigger.refresh();
   }
 }
 

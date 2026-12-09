@@ -52,7 +52,7 @@ html[data-theme="dark"] {
 html {
   scroll-behavior: smooth;
   background-color: var(--bg-canvas);
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 body {
@@ -61,7 +61,7 @@ body {
   color: var(--text-main);
   background-color: var(--bg-canvas);
   line-height: 1.6;
-  overflow-x: hidden;
+  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -515,11 +515,11 @@ h2 .serif-accent { font-size: 1.08em; }
   gap: 18px;
 }
 .bento-card {
-  padding: 26px;
+  padding: 22px 24px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 16px;
+  gap: 14px;
 }
 .bento-span-2 { grid-column: span 2; }
 .bento-tall { grid-row: span 2; }
@@ -573,20 +573,49 @@ h2 .serif-accent { font-size: 1.08em; }
 .bento-accent-surface { background-color: var(--accent-soft); border-color: var(--accent-border); }
 .wide-card-inner { display: flex; align-items: center; justify-content: space-between; gap: 22px; }
 
-/* 3-Step Client Journey */
+/* 3-Step Client Journey + Live Scroll Rail */
+.journey-rail-wrap {
+  position: relative;
+}
+.journey-rail {
+  height: 3px;
+  border-radius: 999px;
+  background-color: var(--border-subtle);
+  margin-bottom: 18px;
+  overflow: hidden;
+}
+.journey-rail-fill {
+  width: 100%;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--accent), #6366f1);
+  transform-origin: left center;
+  transform: scaleX(0);
+  will-change: transform;
+}
+
 .journey-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 18px;
 }
 .journey-card { padding: 24px; }
+.journey-card.step-lit {
+  border-color: var(--accent-border);
+  box-shadow: 0 12px 28px rgba(67, 56, 202, 0.08);
+}
+.journey-card.step-lit .j-step {
+  background-color: var(--accent-soft);
+  padding: 2px 8px;
+  border-radius: 6px;
+}
 .j-top {
   display: flex;
   align-items: center;
   justify-content: space-between;
   margin-bottom: 12px;
 }
-.j-step { font-size: 0.74rem; font-weight: 600; color: var(--accent); }
+.j-step { font-size: 0.74rem; font-weight: 600; color: var(--accent); transition: background-color 0.25s ease; }
 .j-time {
   font-size: 0.74rem;
   padding: 3px 9px;
@@ -596,6 +625,218 @@ h2 .serif-accent { font-size: 1.08em; }
 }
 .journey-card h3 { margin: 0 0 8px; font-size: 1.15rem; }
 .journey-card p { margin: 0; font-size: 0.9rem; color: var(--text-muted); line-height: 1.55; }
+
+/* Card Border-Beam Hover Lift & Discipline Micro-Previews */
+.tilt-card {
+  will-change: transform;
+  transition: border-color 0.22s ease, box-shadow 0.22s ease, transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+@media (hover: hover) and (pointer: fine) {
+  .tilt-card:hover {
+    border-color: var(--accent-border);
+    box-shadow: 0 16px 36px rgba(67, 56, 202, 0.11), 0 0 0 1px var(--accent-border);
+  }
+}
+
+.bento-tall .ai-workflow-preview {
+  padding: 16px;
+  margin-top: 18px;
+}
+
+.micro-preview {
+  margin-top: 16px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background-color: var(--bg-subtle);
+  border: 1px solid var(--border-subtle);
+}
+
+/* 01 AI Agent Workflow Preview */
+.mp-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+.mp-node {
+  font-size: 0.73rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  padding: 4px 9px;
+  border-radius: 999px;
+  white-space: nowrap;
+  transition: border-color 0.25s ease, color 0.25s ease, background-color 0.25s ease, transform 0.25s ease;
+}
+.mp-node.active {
+  background-color: var(--accent-soft);
+  border-color: var(--accent-border);
+  color: var(--accent);
+  font-weight: 600;
+  transform: translateY(-1px);
+}
+.mp-wire {
+  flex: 1;
+  min-width: 10px;
+  height: 2px;
+  background-color: var(--border-strong);
+  border-radius: 2px;
+  position: relative;
+  overflow: hidden;
+}
+.mp-wire > i {
+  position: absolute;
+  inset: 0;
+  width: 55%;
+  background: linear-gradient(90deg, transparent, var(--accent), transparent);
+  transform: translateX(-120%);
+}
+[data-live-card="ai"]:hover .mp-wire > i,
+[data-live-card="ai"].in-view .mp-wire > i {
+  animation: wireSlide 1.8s linear infinite;
+}
+@keyframes wireSlide {
+  0% { transform: translateX(-120%); }
+  100% { transform: translateX(220%); }
+}
+.mp-stream {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 24px;
+  overflow: hidden;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+.mp-status-dot {
+  width: 6px;
+  height: 6px;
+  flex-shrink: 0;
+  border-radius: 999px;
+  background-color: var(--accent);
+  animation: pulseSoft 1.9s ease-in-out infinite;
+}
+#aiTokenLine {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.mp-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border-subtle);
+}
+.mp-metric {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  padding: 7px 9px;
+}
+.mp-metric span {
+  display: block;
+  font-size: 0.66rem;
+  color: var(--text-dim);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.mp-metric strong {
+  display: block;
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--text-main);
+  margin-top: 2px;
+}
+
+/* 02 Web Wireframe Morph Preview */
+.wm-frame {
+  border: 1px solid var(--border-strong);
+  border-radius: 8px;
+  padding: 8px;
+  background-color: var(--bg-surface);
+  margin-bottom: 8px;
+  transform-origin: center center;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease;
+}
+[data-live-card="web"]:hover .wm-frame,
+[data-live-card="web"].in-view .wm-frame {
+  border-color: var(--accent-border);
+  animation: framePulse 3.6s ease-in-out infinite;
+}
+@keyframes framePulse {
+  0%, 100% { transform: scaleX(1); }
+  50% { transform: scaleX(0.92); }
+}
+.wm-bar {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 7px;
+}
+.wm-bar span {
+  width: 5px;
+  height: 5px;
+  border-radius: 999px;
+  background-color: var(--border-strong);
+}
+.wm-grid {
+  display: grid;
+  grid-template-columns: 0.42fr 0.58fr;
+  gap: 8px;
+  align-items: center;
+}
+.wm-block {
+  height: 22px;
+  border-radius: 4px;
+  background-color: var(--accent-soft);
+  border: 1px solid var(--accent-border);
+}
+.wm-lines {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.wm-lines span {
+  height: 5px;
+  border-radius: 3px;
+  background-color: var(--border-strong);
+}
+.wm-lines span:last-child { width: 70%; }
+.wm-badge {
+  display: block;
+  font-size: 0.72rem;
+  color: var(--text-dim);
+}
+
+/* 03 Marketing Conversion Curve Preview */
+.mkt-svg {
+  width: 100%;
+  height: 48px;
+  display: block;
+  margin-bottom: 6px;
+}
+.mkt-draw-path {
+  stroke-dasharray: 240;
+  stroke-dashoffset: 240;
+  transition: stroke-dashoffset 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+[data-live-card="marketing"]:hover .mkt-draw-path,
+[data-live-card="marketing"].in-view .mkt-draw-path {
+  stroke-dashoffset: 0;
+}
+.mkt-peak-dot {
+  transform-box: fill-box;
+  transform-origin: center;
+  opacity: 0.65;
+  transition: opacity 0.3s ease;
+}
+[data-live-card="marketing"]:hover .mkt-peak-dot,
+[data-live-card="marketing"].in-view .mkt-peak-dot {
+  opacity: 1;
+  animation: pulseSoft 2s ease-in-out infinite;
+}
 
 /* Scope Estimator */
 .scope-panel { padding: 28px; }
@@ -718,10 +959,29 @@ h2 .serif-accent { font-size: 1.08em; }
   .section { padding: 44px 0; }
   .section-head { margin-bottom: 22px; }
   .bento-card, .journey-card, .scope-panel, .contact-card { padding: 20px; }
+  .bento-tall .ai-workflow-preview {
+  padding: 16px;
+  margin-top: 18px;
+}
+
+.micro-preview { padding: 10px 11px; }
+  .mp-node { font-size: 0.68rem; padding: 3px 7px; }
+  .mp-stream { height: 22px; font-size: 0.71rem; }
+  .mp-metrics { grid-template-columns: 1fr 1fr; }
+  .mp-metrics .mp-metric:last-child { grid-column: span 2; }
   .form-grid { grid-template-columns: 1fr; }
   .field-full { grid-column: span 1; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .marquee-track, .flow-beam, .eyebrow-dot, .live-dot { animation: none; }
+  .marquee-track,
+  .flow-beam,
+  .eyebrow-dot,
+  .live-dot,
+  .mp-wire > i,
+  .mp-status-dot,
+  .wm-frame,
+  .mkt-peak-dot { animation: none; }
+  .mkt-draw-path { stroke-dashoffset: 0; transition: none; }
+  .journey-rail-fill { transform: scaleX(1); }
 }
