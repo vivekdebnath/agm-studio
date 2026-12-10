@@ -135,7 +135,7 @@ body {
 .brand-link {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
+  gap: 7px;
   text-decoration: none;
   color: inherit;
   min-width: 0;
@@ -145,8 +145,8 @@ body {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 32px;
-  height: 32px;
+  width: 28px;
+  height: 28px;
   flex-shrink: 0;
   color: var(--text-main);
 }
