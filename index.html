@@ -10,13 +10,19 @@
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://agmlab.web.app/">
   <meta id="themeColorMeta" name="theme-color" content="#F8F7F4">
-  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg?v=13">
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg?v=14">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/styles.css?v=13">
+  <link rel="stylesheet" href="/styles.css?v=14">
 </head>
 <body>
+  <div class="site-ambient" aria-hidden="true">
+    <div class="ambient-grid"></div>
+    <div class="ambient-orb ambient-orb-a"></div>
+    <div class="ambient-orb ambient-orb-b"></div>
+    <canvas id="heroCanvas" class="hero-canvas"></canvas>
+  </div>
   <div id="scrollProgress" class="scroll-progress" aria-hidden="true"></div>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
@@ -41,7 +47,7 @@
       </nav>
 
       <div class="header-actions">
-        <button type="button" id="themeToggle" class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle color theme" title="Switch Light / Dark theme">
+        <button type="button" id="themeToggle" class="theme-toggle" aria-label="Toggle color theme" title="Switch Light / Dark theme">
           <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
           </svg>
@@ -50,7 +56,7 @@
           </svg>
         </button>
         <a href="#contact" class="btn btn-primary btn-sm header-cta">Book a Call</a>
-        <button type="button" class="menu-toggle" onclick="toggleMobileMenu()" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobileDrawer">
+        <button type="button" id="menuToggle" class="menu-toggle" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobileDrawer">
           <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 7h16M4 12h16M4 17h16"/>
           </svg>
@@ -59,18 +65,17 @@
     </div>
 
     <div id="mobileDrawer" class="mobile-drawer">
-      <a href="#services" onclick="closeMobileMenu()">Services</a>
-      <a href="#estimator" onclick="closeMobileMenu()">Scope Estimator</a>
-      <a href="#process" onclick="closeMobileMenu()">How We Work</a>
-      <a href="#contact" onclick="closeMobileMenu()">Contact</a>
-      <a href="#contact" class="btn btn-primary btn-sm" onclick="closeMobileMenu()">Book a Call &rarr;</a>
+      <a href="#services" data-close-drawer>Services</a>
+      <a href="#estimator" data-close-drawer>Scope Estimator</a>
+      <a href="#process" data-close-drawer>How We Work</a>
+      <a href="#contact" data-close-drawer>Contact</a>
+      <a href="#contact" class="btn btn-primary btn-sm" data-close-drawer>Book a Call &rarr;</a>
     </div>
   </header>
 
   <main id="top">
     <!-- Dynamic Editorial Hero with Subtle Interactive Flow Canvas -->
     <section class="hero">
-      <canvas id="heroCanvas" class="hero-canvas" aria-hidden="true"></canvas>
 
       <div class="container hero-layout">
         <div class="hero-copy">
@@ -113,9 +118,9 @@
           <div class="spotlight-layer"></div>
           <div class="showcase-top">
             <div class="showcase-tabs" role="tablist" aria-label="Interactive Solution Switcher">
-              <button type="button" class="show-tab active" data-show="ai" onclick="selectShowcase('ai')">AI Systems</button>
-              <button type="button" class="show-tab" data-show="web" onclick="selectShowcase('web')">Web Apps</button>
-              <button type="button" class="show-tab" data-show="growth" onclick="selectShowcase('growth')">Growth</button>
+              <button type="button" class="show-tab active" data-show="ai">AI Systems</button>
+              <button type="button" class="show-tab" data-show="web">Web Apps</button>
+              <button type="button" class="show-tab" data-show="growth">Growth</button>
             </div>
             <span class="live-indicator"><span class="live-dot"></span>Live</span>
           </div>
@@ -227,7 +232,7 @@
             </div>
             <div class="bento-bottom-bar">
               <span class="sub-note">Built for measurable business ROI</span>
-              <button type="button" class="text-action" onclick="selectServiceForBrief('AI Product Development')">Scope an AI Product &rarr;</button>
+              <button type="button" class="text-action" data-service="AI Product Development">Scope an AI Product &rarr;</button>
             </div>
           </article>
 
@@ -240,20 +245,29 @@
                 Responsive websites, client portals, and API-driven software engineered for speed, clarity, and conversion on every screen.
               </p>
 
-              <!-- Responsive Wireframe Morph Micro-Preview -->
+              <!-- Responsive SaaS App Preview -->
               <div class="micro-preview web-morph-preview" aria-hidden="true">
                 <div class="wm-frame">
-                  <div class="wm-bar"><span></span><span></span><span></span></div>
+                  <div class="wm-bar">
+                    <span class="wm-dots"><i></i><i></i><i></i></span>
+                    <span class="wm-status mono">Edge &middot; &lt;35ms</span>
+                  </div>
                   <div class="wm-grid">
                     <div class="wm-block"></div>
                     <div class="wm-lines"><span></span><span></span></div>
                   </div>
                 </div>
-                <span class="mono wm-badge">60fps &middot; Responsive</span>
+                <span class="mono wm-badge">Auth &middot; Dashboard &middot; REST APIs</span>
+              </div>
+
+              <div class="bento-feature-chips">
+                <span class="chip">Next.js &amp; React</span>
+                <span class="chip">Client Portals</span>
+                <span class="chip">Payments &amp; APIs</span>
               </div>
             </div>
             <div class="bento-bottom-bar">
-              <button type="button" class="text-action" onclick="selectServiceForBrief('Web Development')">Build a Web App &rarr;</button>
+              <button type="button" class="text-action" data-service="Web Development">Build a Web App &rarr;</button>
             </div>
           </article>
 
@@ -268,16 +282,26 @@
 
               <!-- Animated SVG Conversion Curve Micro-Preview -->
               <div class="micro-preview mkt-curve-preview" aria-hidden="true">
+                <div class="mkt-top mono">
+                  <span class="mkt-pill"><i class="mp-status-dot"></i> Funnel Active</span>
+                  <span class="mkt-roi">ROAS 3.2&times;</span>
+                </div>
                 <svg class="mkt-svg" viewBox="0 0 220 48" fill="none">
                   <path d="M8 40 C 52 38, 76 30, 114 24 C 150 18, 174 10, 212 6" stroke="var(--border-strong)" stroke-width="1.5" stroke-dasharray="3 3"/>
                   <path class="mkt-draw-path" d="M8 40 C 52 38, 76 30, 114 24 C 150 18, 174 10, 212 6" stroke="var(--accent)" stroke-width="2.4" stroke-linecap="round"/>
                   <circle class="mkt-peak-dot" cx="212" cy="6" r="4" fill="var(--accent)"/>
                 </svg>
-                <span class="mono wm-badge">SEO &middot; Ads &middot; CRM</span>
+                <span class="mono wm-badge">Traffic &rarr; Landing CRO &rarr; CRM Lead</span>
+              </div>
+
+              <div class="bento-feature-chips">
+                <span class="chip">Google &amp; Meta Ads</span>
+                <span class="chip">Technical SEO</span>
+                <span class="chip">Lead Funnels</span>
               </div>
             </div>
             <div class="bento-bottom-bar">
-              <button type="button" class="text-action" onclick="selectServiceForBrief('Digital Marketing')">Scale Marketing &rarr;</button>
+              <button type="button" class="text-action" data-service="Digital Marketing">Scale Marketing &rarr;</button>
             </div>
           </article>
 
@@ -285,11 +309,18 @@
             <div class="spotlight-layer"></div>
             <div class="wide-card-inner">
               <div>
-                <div class="bento-badge">END-TO-END LAUNCH</div>
-                <h3>AI + Web Engineering + Marketing Under One Partner</h3>
-                <p>No fragmented agencies. One team taking you from architecture to live paying customers.</p>
+                <div class="bento-badge">END-TO-END LAUNCH PARTNER</div>
+                <h3>AI + Web Engineering + Marketing Under One Roof</h3>
+                <p>No fragmented agencies. One founder-led team taking your business from custom software &amp; AI agents to live paying customers.</p>
+                <div class="launch-pipeline mono" aria-hidden="true">
+                  <span class="lp-step">01 AI Automation</span>
+                  <span class="lp-arrow">&rarr;</span>
+                  <span class="lp-step">02 Web Platform</span>
+                  <span class="lp-arrow">&rarr;</span>
+                  <span class="lp-step">03 Growth Acquisition</span>
+                </div>
               </div>
-              <button type="button" class="btn btn-primary magnetic-btn" onclick="selectServiceForBrief('Full-Stack Launch (Web + AI + Growth)')">Book Full Launch &rarr;</button>
+              <button type="button" class="btn btn-primary magnetic-btn" data-service="Full-Stack Launch (Web + AI + Growth)">Book Full Launch &rarr;</button>
             </div>
           </article>
         </div>
@@ -355,10 +386,10 @@
               <h2>Preview Your Build <em class="serif-accent">Roadmap</em></h2>
             </div>
             <div class="scope-tabs" role="tablist" aria-label="Project Type Selector">
-              <button type="button" class="scope-tab active" data-scope="ai" onclick="selectScope('ai')">AI Product</button>
-              <button type="button" class="scope-tab" data-scope="web" onclick="selectScope('web')">Web Platform</button>
-              <button type="button" class="scope-tab" data-scope="marketing" onclick="selectScope('marketing')">Marketing</button>
-              <button type="button" class="scope-tab" data-scope="full" onclick="selectScope('full')">Full Launch</button>
+              <button type="button" class="scope-tab active" data-scope="ai">AI Product</button>
+              <button type="button" class="scope-tab" data-scope="web">Web Platform</button>
+              <button type="button" class="scope-tab" data-scope="marketing">Marketing</button>
+              <button type="button" class="scope-tab" data-scope="full">Full Launch</button>
             </div>
           </div>
 
@@ -396,7 +427,7 @@
               <div class="contact-label mono">EMAIL</div>
               <div class="contact-value">
                 <a href="mailto:vivekdvnath@gmail.com">vivekdvnath@gmail.com</a>
-                <button type="button" class="btn btn-ghost btn-xs" onclick="copyEmail()">Copy</button>
+                <button type="button" id="copyEmailBtn" class="btn btn-ghost btn-xs">Copy</button>
               </div>
             </div>
             <div class="contact-row">
@@ -409,16 +440,16 @@
             </div>
           </div>
 
-          <form class="contact-card surface-card spotlight-card" onsubmit="handleBriefSubmit(event)">
+          <form id="briefForm" class="contact-card surface-card spotlight-card">
             <div class="spotlight-layer"></div>
             <div class="form-grid">
               <div class="field">
                 <label for="clientName">Your Name</label>
-                <input id="clientName" type="text" placeholder="e.g. Aarav Verma" required>
+                <input id="clientName" type="text" maxlength="80" placeholder="e.g. Aarav Verma" required>
               </div>
               <div class="field">
                 <label for="clientContact">Email or WhatsApp</label>
-                <input id="clientContact" type="text" placeholder="you@company.com or +91..." required>
+                <input id="clientContact" type="text" maxlength="120" placeholder="you@company.com or +91..." required>
               </div>
               <div class="field field-full">
                 <label for="clientService">Service Track</label>
@@ -431,12 +462,12 @@
               </div>
               <div class="field field-full">
                 <label for="clientDetails">Project Goals &amp; Details</label>
-                <textarea id="clientDetails" rows="4" placeholder="Tell us what you're building, timeline, or marketing targets..." required></textarea>
+                <textarea id="clientDetails" rows="4" maxlength="1500" placeholder="Tell us what you're building, timeline, or marketing targets..." required></textarea>
               </div>
             </div>
             <div class="form-actions">
               <button type="submit" class="btn btn-primary magnetic-btn">Send Project Brief &rarr;</button>
-              <button type="button" class="btn btn-ghost" onclick="copyBriefText()">Copy Brief</button>
+              <button type="button" id="copyBriefBtn" class="btn btn-ghost">Copy Brief</button>
             </div>
           </form>
         </div>
@@ -456,8 +487,8 @@
     </div>
   </footer>
 
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
-  <script src="/app.js?v=13" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" integrity="sha384-g4NTh/Iv5PPU4xPyhEWqPcwtNXOvdaDI8LLnyYfyNZOjKJeYQyjzQ9X5275eBjpt" crossorigin="anonymous" referrerpolicy="no-referrer" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" integrity="sha384-Z3REaz79l2IaAZqJsSABtTbhjgOUYyV3p90XNnAPCSHg3EMTz1fouunq9WZRtj3d" crossorigin="anonymous" referrerpolicy="no-referrer" defer></script>
+  <script src="/app.js?v=14" defer></script>
 </body>
 </html>

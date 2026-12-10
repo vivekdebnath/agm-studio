@@ -163,7 +163,14 @@ function selectScope(key) {
 
   if (timelineEl) timelineEl.textContent = data.timeline;
   if (focusEl) focusEl.textContent = data.focus;
-  if (listEl) listEl.innerHTML = data.items.map((item) => `<li>${item}</li>`).join("");
+  if (listEl) {
+    const nodes = data.items.map((item) => {
+      const li = document.createElement("li");
+      li.textContent = item;
+      return li;
+    });
+    listEl.replaceChildren(...nodes);
+  }
   if (serviceSelect) serviceSelect.value = data.serviceValue;
 }
 
@@ -185,11 +192,30 @@ function copyEmail() {
   }
 }
 
+const ALLOWED_SERVICES = new Set([
+  "AI Product Development",
+  "Web Development",
+  "Digital Marketing",
+  "Full-Stack Launch (Web + AI + Growth)"
+]);
+
+function sanitizeSingleLine(raw, maxLen) {
+  return String(raw || "")
+    .replace(/[\r\n\0\x00-\x1F\x7F]+/g, " ")
+    .replace(/\s+/g, " ")
+    .trim()
+    .slice(0, maxLen);
+}
+
 function buildInquirySummary() {
-  const name = (document.getElementById("clientName")?.value || "").trim();
-  const contact = (document.getElementById("clientContact")?.value || "").trim();
-  const service = (document.getElementById("clientService")?.value || "AI Product Development").trim();
-  const details = (document.getElementById("clientDetails")?.value || "").trim();
+  const name = sanitizeSingleLine(document.getElementById("clientName")?.value, 80);
+  const contact = sanitizeSingleLine(document.getElementById("clientContact")?.value, 120);
+  const rawService = sanitizeSingleLine(document.getElementById("clientService")?.value, 60);
+  const service = ALLOWED_SERVICES.has(rawService) ? rawService : "AI Product Development";
+  const details = String(document.getElementById("clientDetails")?.value || "")
+    .replace(/\0/g, "")
+    .trim()
+    .slice(0, 1500);
 
   if (!name || !contact || !details) {
     showToast("Please fill in your name, contact, and project brief.");
@@ -219,7 +245,7 @@ function handleBriefSubmit(e) {
   e.preventDefault();
   const brief = buildInquirySummary();
   if (!brief) return;
-  const mailtoUrl = `mailto:vivekdvnath@gmail.com?subject=${encodeURIComponent(brief.subject)}&body=${encodeURIComponent(brief.body)}`;
+  const mailtoUrl = `mailto:vivekdvnath@gmail.com?subject=${encodeURIComponent(brief.subject)}&body=${encodeURIComponent(brief.body)}`.slice(0, 1900);
   window.location.href = mailtoUrl;
   showToast("Opening email client with your formatted brief...");
 }
@@ -232,49 +258,54 @@ function copyBriefText() {
   }
 }
 
-// Interactive Flowing Geometric Canvas in Hero
+// Interactive Whole-Site Flowing Geometric Canvas
 function initHeroCanvas() {
   const canvas = document.getElementById("heroCanvas");
   if (!canvas) return;
   const ctx = canvas.getContext("2d");
+  if (!ctx) return;
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   let width = 0;
   let height = 0;
+  let rafId = null;
   const pointer = { x: 0, y: 0, tx: 0, ty: 0 };
 
   function resize() {
-    const hero = canvas.parentElement;
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    width = hero.clientWidth;
-    height = hero.clientHeight;
+    width = window.innerWidth || document.documentElement.clientWidth || 1280;
+    height = window.innerHeight || 720;
     canvas.width = Math.max(1, Math.floor(width * dpr));
     canvas.height = Math.max(1, Math.floor(height * dpr));
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   }
 
-  const count = window.innerWidth < 680 ? 18 : 34;
+  const count = window.innerWidth < 680 ? 16 : 32;
   const pts = Array.from({ length: count }, (_, i) => ({
-    x: Math.random(),
-    y: Math.random(),
-    vx: (Math.random() - 0.5) * 0.0008,
-    vy: (Math.random() - 0.5) * 0.0008,
-    r: 1.5 + (i % 3) * 0.6,
+    x: (i * 0.6180339887) % 1,
+    y: (i * 0.381966 + 0.17) % 1,
+    vx: ((i % 2 === 0 ? 1 : -1) * (0.00022 + (i % 4) * 0.00009)),
+    vy: ((i % 3 === 0 ? -1 : 1) * (0.00018 + (i % 5) * 0.00007)),
+    r: 1.4 + (i % 3) * 0.55,
     accent: i % 3 === 0
   }));
 
-  const heroEl = canvas.parentElement;
-  heroEl.addEventListener("pointermove", (e) => {
-    const r = heroEl.getBoundingClientRect();
-    pointer.tx = (e.clientX - r.left) / r.width - 0.5;
-    pointer.ty = (e.clientY - r.top) / r.height - 0.5;
-  });
+  window.addEventListener("pointermove", (e) => {
+    const w = window.innerWidth || 1;
+    const h = window.innerHeight || 1;
+    pointer.tx = e.clientX / w - 0.5;
+    pointer.ty = e.clientY / h - 0.5;
+  }, { passive: true });
 
   function frame() {
+    if (document.hidden) {
+      rafId = null;
+      return;
+    }
     ctx.clearRect(0, 0, width, height);
     const isDark = document.documentElement.getAttribute("data-theme") === "dark";
-    pointer.x += (pointer.tx - pointer.x) * 0.05;
-    pointer.y += (pointer.ty - pointer.y) * 0.05;
+    pointer.x += (pointer.tx - pointer.x) * 0.04;
+    pointer.y += (pointer.ty - pointer.y) * 0.04;
 
     const coords = pts.map((p) => {
       if (!reducedMotion) {
@@ -284,23 +315,23 @@ function initHeroCanvas() {
         if (p.y < 0 || p.y > 1) p.vy *= -1;
       }
       return {
-        px: (p.x + pointer.x * 0.03) * width,
-        py: (p.y + pointer.y * 0.03) * height,
+        px: (p.x + pointer.x * 0.025) * width,
+        py: (p.y + pointer.y * 0.025) * height,
         r: p.r,
         accent: p.accent
       };
     });
 
-    const maxD = window.innerWidth < 680 ? 110 : 150;
+    const maxD = window.innerWidth < 680 ? 115 : 165;
     for (let i = 0; i < coords.length; i++) {
       const a = coords[i];
       for (let j = i + 1; j < coords.length; j++) {
         const b = coords[j];
         const d = Math.hypot(a.px - b.px, a.py - b.py);
         if (d < maxD) {
-          const alpha = (1 - d / maxD) * (isDark ? 0.18 : 0.12);
+          const alpha = (1 - d / maxD) * (isDark ? 0.16 : 0.11);
           ctx.strokeStyle = (a.accent || b.accent)
-            ? `rgba(67, 56, 202, ${alpha * 1.4})`
+            ? `rgba(67, 56, 202, ${alpha * 1.45})`
             : (isDark ? `rgba(243, 244, 246, ${alpha})` : `rgba(17, 19, 24, ${alpha})`);
           ctx.lineWidth = 1;
           ctx.beginPath();
@@ -313,19 +344,25 @@ function initHeroCanvas() {
 
     for (const c of coords) {
       ctx.fillStyle = c.accent
-        ? (isDark ? "rgba(129, 140, 248, 0.7)" : "rgba(67, 56, 202, 0.45)")
-        : (isDark ? "rgba(243, 244, 246, 0.35)" : "rgba(17, 19, 24, 0.2)");
+        ? (isDark ? "rgba(129, 140, 248, 0.58)" : "rgba(67, 56, 202, 0.4)")
+        : (isDark ? "rgba(243, 244, 246, 0.28)" : "rgba(17, 19, 24, 0.18)");
       ctx.beginPath();
       ctx.arc(c.px, c.py, c.r, 0, Math.PI * 2);
       ctx.fill();
     }
 
-    if (!reducedMotion) requestAnimationFrame(frame);
+    if (!reducedMotion) rafId = requestAnimationFrame(frame);
   }
 
-  window.addEventListener("resize", resize);
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden && !reducedMotion && rafId === null) {
+      rafId = requestAnimationFrame(frame);
+    }
+  });
+
+  window.addEventListener("resize", resize, { passive: true });
   resize();
-  requestAnimationFrame(frame);
+  rafId = requestAnimationFrame(frame);
 }
 
 // Spotlight + 3D Card Tilt + Magnetic CTA
@@ -506,11 +543,45 @@ function initAnimationsAndCounters() {
   }
 }
 
+function initEventBindings() {
+  const themeBtn = document.getElementById("themeToggle");
+  if (themeBtn) themeBtn.addEventListener("click", toggleTheme);
+
+  const menuBtn = document.getElementById("menuToggle");
+  if (menuBtn) menuBtn.addEventListener("click", toggleMobileMenu);
+
+  document.querySelectorAll("[data-close-drawer]").forEach((el) => {
+    el.addEventListener("click", closeMobileMenu);
+  });
+
+  document.querySelectorAll(".show-tab[data-show]").forEach((btn) => {
+    btn.addEventListener("click", () => selectShowcase(btn.dataset.show));
+  });
+
+  document.querySelectorAll("[data-service]").forEach((btn) => {
+    btn.addEventListener("click", () => selectServiceForBrief(btn.dataset.service));
+  });
+
+  document.querySelectorAll(".scope-tab[data-scope]").forEach((btn) => {
+    btn.addEventListener("click", () => selectScope(btn.dataset.scope));
+  });
+
+  const copyEmailBtn = document.getElementById("copyEmailBtn");
+  if (copyEmailBtn) copyEmailBtn.addEventListener("click", copyEmail);
+
+  const copyBriefBtn = document.getElementById("copyBriefBtn");
+  if (copyBriefBtn) copyBriefBtn.addEventListener("click", copyBriefText);
+
+  const briefForm = document.getElementById("briefForm");
+  if (briefForm) briefForm.addEventListener("submit", handleBriefSubmit);
+}
+
 document.addEventListener("DOMContentLoaded", () => {
   try {
     const saved = localStorage.getItem("agm_lab_theme");
     if (saved === "dark" || saved === "light") applyTheme(saved);
   } catch (_) {}
+  initEventBindings();
   selectShowcase("ai", false);
   startShowcaseCycle();
   selectScope("ai");
