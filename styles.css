@@ -1200,8 +1200,138 @@ h2 .serif-accent { font-size: 1.08em; }
 .ownership-strip strong { color: var(--text-main); }
 .ownership-strip span { color: var(--text-muted); }
 
+/* Home Flagship Sections: Comparison, Blueprints & FAQ */
+.compare-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+.compare-card {
+  padding: 26px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.compare-card h3 { margin: 2px 0 4px; font-size: 1.2rem; letter-spacing: -0.02em; }
+.compare-card-accent {
+  border-color: var(--accent-border);
+  background: linear-gradient(180deg, var(--accent-soft) 0%, var(--bg-surface) 38%);
+}
+.compare-list {
+  list-style: none;
+  padding: 0;
+  margin: 6px 0 0;
+  display: grid;
+  gap: 11px;
+}
+.compare-list li {
+  position: relative;
+  padding-left: 22px;
+  font-size: 0.92rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+.compare-list-bad li::before {
+  content: "×";
+  position: absolute;
+  left: 0;
+  color: var(--text-dim);
+  font-weight: 700;
+}
+.compare-list-good li { color: var(--text-main); }
+.compare-list-good li::before {
+  content: "✓";
+  position: absolute;
+  left: 0;
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.blueprint-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+.blueprint-card {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 16px;
+}
+.blueprint-card h3 { margin: 6px 0 8px; font-size: 1.18rem; letter-spacing: -0.02em; }
+.blueprint-card p { margin: 0; font-size: 0.91rem; color: var(--text-muted); line-height: 1.58; }
+
+.section-foot-link {
+  margin-top: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.faq-list {
+  display: grid;
+  gap: 12px;
+  max-width: 860px;
+}
+.faq-item {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  transition: border-color 0.2s ease;
+}
+.faq-item[open],
+.faq-item:hover {
+  border-color: var(--border-strong);
+}
+.faq-item summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 18px 20px;
+  font-weight: 600;
+  font-size: 0.98rem;
+  color: var(--text-main);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.faq-item summary::-webkit-details-marker { display: none; }
+.faq-plus {
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  border: 1px solid var(--border-subtle);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  flex-shrink: 0;
+  transition: transform 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+.faq-item[open] .faq-plus {
+  transform: rotate(45deg);
+  border-color: var(--accent-border);
+  color: var(--accent);
+}
+.faq-body {
+  padding: 0 20px 18px;
+  color: var(--text-muted);
+  font-size: 0.92rem;
+  line-height: 1.62;
+}
+.faq-body a {
+  color: var(--accent);
+  text-decoration: none;
+  font-weight: 600;
+}
+.faq-body a:hover { text-decoration: underline; }
+
 @media (max-width: 980px) {
-  .hero-layout, .contact-grid, .journey-grid, .overview-grid, .stack-grid, .models-grid, .gate-grid { grid-template-columns: 1fr; }
+  .hero-layout, .contact-grid, .journey-grid, .overview-grid, .stack-grid, .models-grid, .gate-grid, .compare-grid, .blueprint-grid { grid-template-columns: 1fr; }
   .bento-grid { grid-template-columns: 1fr; }
   .bento-span-2 { grid-column: span 1; }
   .bento-tall { grid-row: span 1; }
@@ -1227,7 +1357,7 @@ h2 .serif-accent { font-size: 1.08em; }
   .showcase-body { min-height: 220px; }
   .section { padding: 44px 0; }
   .section-head { margin-bottom: 22px; }
-  .bento-card, .journey-card, .scope-panel, .contact-card, .overview-card, .stack-card, .model-card, .gate-card, .cta-banner { padding: 20px; }
+  .bento-card, .journey-card, .scope-panel, .contact-card, .overview-card, .stack-card, .model-card, .gate-card, .cta-banner, .compare-card, .blueprint-card { padding: 20px; }
   .page-hero { padding: 34px 0 28px; }
   .cta-actions { width: 100%; display: grid; grid-template-columns: 1fr; }
   .micro-preview { padding: 10px 11px; }

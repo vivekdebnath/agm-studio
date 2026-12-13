@@ -11,12 +11,12 @@
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://agmlab.web.app/">
   <meta id="themeColorMeta" name="theme-color" content="#F8F7F4">
-  <script src="/theme-init.js?v=17"></script>
-  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg?v=17">
+  <script src="/theme-init.js?v=18"></script>
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg?v=18">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/styles.css?v=17">
+  <link rel="stylesheet" href="/styles.css?v=18">
 </head>
 <body>
   <div class="site-ambient" aria-hidden="true">
@@ -184,51 +184,330 @@
       </div>
     </section>
 
-    <!-- Studio Overview Directory -->
+    <!-- Section 1: Flagship Interactive Disciplines -->
     <section class="section">
       <div class="container">
         <div class="section-head anim-reveal">
-          <div class="section-kicker mono">EXPLORE THE STUDIO</div>
-          <h2>Everything Connected <em class="serif-accent">By Design</em></h2>
-          <p>Jump straight into our three engineering disciplines, interactive sprint scope estimator, delivery workflow, or founder brief intake.</p>
+          <div class="section-kicker mono">WHAT WE BUILD</div>
+          <h2>Three Disciplines, <em class="serif-accent">One Growth Engine</em></h2>
+          <p>See how our AI agents, web engineering, and acquisition funnels connect into one live revenue system.</p>
         </div>
 
-        <div class="overview-grid">
-          <a href="/services" class="overview-card surface-card spotlight-card tilt-card anim-reveal">
+        <div class="bento-grid">
+          <article class="bento-card bento-span-2 surface-card spotlight-card tilt-card anim-card" data-live-card="ai">
             <div class="spotlight-layer"></div>
             <div>
-              <div class="bento-badge">01 &middot; SERVICES</div>
-              <h3>AI Products, Web Apps &amp; Growth</h3>
-              <p>Inspect custom AI agents, Next.js &amp; SaaS builds, technical SEO, and paid acquisition stacks under one roof.</p>
-            </div>
-            <span class="text-link">View all services &rarr;</span>
-          </a>
+              <div class="bento-badge">01 &middot; AI PRODUCT DEVELOPMENT</div>
+              <h3>Custom AI Agents, Copilots &amp; Business Automation</h3>
+              <p>
+                Practical AI systems tailored to your workflows &mdash; linking LLMs to your documents, databases, WhatsApp/email channels, and internal tools with strict reliability controls.
+              </p>
 
-          <a href="/scope" class="overview-card surface-card spotlight-card tilt-card anim-reveal">
-            <div class="spotlight-layer"></div>
-            <div>
-              <div class="bento-badge">02 &middot; SCOPE</div>
-              <h3>Interactive Build Roadmap</h3>
-              <p>Compare AI, Web Platform, Marketing, and Full Launch timelines, deliverables, and transparent sprint models.</p>
-            </div>
-            <span class="text-link">Open Scope Estimator &rarr;</span>
-          </a>
+              <div class="micro-preview ai-workflow-preview" aria-hidden="true">
+                <div class="mp-row">
+                  <span class="mp-node active">Prompt</span>
+                  <span class="mp-wire"><i></i></span>
+                  <span class="mp-node">RAG Index</span>
+                  <span class="mp-wire"><i></i></span>
+                  <span class="mp-node">CRM Action &check;</span>
+                </div>
+                <div class="mp-stream mono">
+                  <span class="mp-status-dot"></span>
+                  <span id="aiTokenLine">Agent: Qualifying inbound lead &rarr; synced</span>
+                </div>
+                <div class="mp-metrics mono">
+                  <div class="mp-metric"><span>Context</span><strong>RAG + SQL</strong></div>
+                  <div class="mp-metric"><span>Guardrails</span><strong>Schema Verified</strong></div>
+                  <div class="mp-metric"><span>Channels</span><strong>Web &middot; WhatsApp</strong></div>
+                </div>
+              </div>
 
-          <a href="/process" class="overview-card surface-card spotlight-card tilt-card anim-reveal">
+              <div class="bento-feature-chips">
+                <span class="chip">Autonomous Agents</span>
+                <span class="chip">RAG Knowledge Search</span>
+                <span class="chip">AI Lead Assistants</span>
+                <span class="chip">API &amp; CRM Sync</span>
+              </div>
+            </div>
+            <div class="bento-bottom-bar">
+              <span class="sub-note">Built for measurable business ROI</span>
+              <a href="/scope?scope=ai" class="text-link">Scope an AI Product &rarr;</a>
+            </div>
+          </article>
+
+          <article class="bento-card surface-card spotlight-card tilt-card anim-card" data-live-card="web">
             <div class="spotlight-layer"></div>
             <div>
-              <div class="bento-badge">03 &middot; HOW WE WORK</div>
-              <h3>3-Step Delivery &amp; QA Standards</h3>
-              <p>See our transparent milestone sequence backed by multi-viewport QA testing and strict security hardening.</p>
+              <div class="bento-badge">02 &middot; WEB DEVELOPMENT</div>
+              <h3>High-Speed Web &amp; SaaS Apps</h3>
+              <p>
+                Responsive websites, client portals, and API-driven software engineered for speed, clarity, and conversion on every screen.
+              </p>
+
+              <div class="micro-preview web-morph-preview" aria-hidden="true">
+                <div class="wm-frame">
+                  <div class="wm-bar">
+                    <span class="wm-dots"><i></i><i></i><i></i></span>
+                    <span class="wm-status mono">Edge &middot; &lt;35ms</span>
+                  </div>
+                  <div class="wm-grid">
+                    <div class="wm-block"></div>
+                    <div class="wm-lines"><span></span><span></span></div>
+                  </div>
+                </div>
+                <span class="mono wm-badge">Auth &middot; Dashboard &middot; REST APIs</span>
+              </div>
+
+              <div class="bento-feature-chips">
+                <span class="chip">Next.js &amp; React</span>
+                <span class="chip">Client Portals</span>
+                <span class="chip">Payments &amp; APIs</span>
+              </div>
             </div>
-            <span class="text-link">See our process &rarr;</span>
-          </a>
+            <div class="bento-bottom-bar">
+              <a href="/scope?scope=web" class="text-link">Build a Web App &rarr;</a>
+            </div>
+          </article>
+
+          <article class="bento-card surface-card spotlight-card tilt-card anim-card" data-live-card="marketing">
+            <div class="spotlight-layer"></div>
+            <div>
+              <div class="bento-badge">03 &middot; DIGITAL MARKETING</div>
+              <h3>Growth Funnels, SEO &amp; Paid Ads</h3>
+              <p>
+                High-intent landing systems, technical SEO, and automated Meta/Google campaign funnels built to turn clicks into qualified calls.
+              </p>
+
+              <div class="micro-preview mkt-curve-preview" aria-hidden="true">
+                <div class="mkt-top mono">
+                  <span class="mkt-pill"><i class="mp-status-dot"></i> Funnel Active</span>
+                  <span class="mkt-roi">ROAS 3.2&times;</span>
+                </div>
+                <svg class="mkt-svg" viewBox="0 0 220 48" fill="none">
+                  <path d="M8 40 C 52 38, 76 30, 114 24 C 150 18, 174 10, 212 6" stroke="var(--border-strong)" stroke-width="1.5" stroke-dasharray="3 3"/>
+                  <path class="mkt-draw-path" d="M8 40 C 52 38, 76 30, 114 24 C 150 18, 174 10, 212 6" stroke="var(--accent)" stroke-width="2.4" stroke-linecap="round"/>
+                  <circle class="mkt-peak-dot" cx="212" cy="6" r="4" fill="var(--accent)"/>
+                </svg>
+                <span class="mono wm-badge">Traffic &rarr; Landing CRO &rarr; CRM Lead</span>
+              </div>
+
+              <div class="bento-feature-chips">
+                <span class="chip">Google &amp; Meta Ads</span>
+                <span class="chip">Technical SEO</span>
+                <span class="chip">Lead Funnels</span>
+              </div>
+            </div>
+            <div class="bento-bottom-bar">
+              <a href="/scope?scope=marketing" class="text-link">Scale Marketing &rarr;</a>
+            </div>
+          </article>
+        </div>
+
+        <div class="section-foot-link anim-reveal">
+          <span class="hint-text">Need full technical specs across AI, Cloud, and Search?</span>
+          <a href="/services" class="text-link">Explore full capability matrix on Services &rarr;</a>
         </div>
       </div>
     </section>
 
-    <!-- Conversion Launch Banner -->
+    <!-- Section 2: Why One Integrated Studio -->
     <section class="section section-alt">
+      <div class="container">
+        <div class="section-head anim-reveal">
+          <div class="section-kicker mono">WHY ONE STUDIO</div>
+          <h2>Eliminate the <em class="serif-accent">Handoff Gap</em> Between Code &amp; Growth</h2>
+          <p>Separate software vendors and ad agencies slow down launches and break tracking. We unify architecture and customer acquisition.</p>
+        </div>
+
+        <div class="compare-grid">
+          <article class="compare-card surface-card spotlight-card anim-reveal">
+            <div class="spotlight-layer"></div>
+            <div>
+              <div class="bento-badge">THE FRAGMENTED WAY</div>
+              <h3>Separate Developers &amp; Marketers</h3>
+              <ul class="compare-list compare-list-bad">
+                <li>Web devs ship slow pages with missing SEO schema and broken UTM tracking</li>
+                <li>Marketing agencies run ads to generic templates with weak conversion rates</li>
+                <li>AI scripts live in brittle notebooks with no fallback or customer workflow</li>
+                <li>Weeks wasted coordinating handoffs across three unconnected vendors</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="compare-card surface-card spotlight-card compare-card-accent anim-reveal">
+            <div class="spotlight-layer"></div>
+            <div>
+              <div class="bento-badge">THE AGM LAB ENGINE</div>
+              <h3>Founder-Led Full-Stack Integration</h3>
+              <ul class="compare-list compare-list-good">
+                <li>Fast, responsive web apps built from day one with technical SEO and analytics</li>
+                <li>Embedded AI lead assistants qualifying prospects 24/7 into your CRM &amp; WhatsApp</li>
+                <li>Mobile 390px QA, CSP security hardening, and clean code ownership before launch</li>
+                <li>One sprint roadmap taking your business from build to measurable pipeline</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Solution Blueprints -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head anim-reveal">
+          <div class="section-kicker mono">SOLUTION BLUEPRINTS</div>
+          <h2>Systems Built for <em class="serif-accent">Real Operators</em></h2>
+          <p>Four proven build blueprints we adapt to your business model, timeline, and growth goals.</p>
+        </div>
+
+        <div class="blueprint-grid">
+          <article class="blueprint-card surface-card spotlight-card tilt-card anim-reveal">
+            <div class="spotlight-layer"></div>
+            <div>
+              <div class="bento-badge">BLUEPRINT 01 &middot; AI OPERATIONS</div>
+              <h3>WhatsApp &amp; Web Lead Copilots</h3>
+              <p>Automate inbound triage, answer catalog or service questions from your verified knowledge base, and route hot leads straight to booking.</p>
+              <div class="bento-feature-chips">
+                <span class="chip">RAG Docs</span>
+                <span class="chip">24/7 Triage</span>
+                <span class="chip">Human Handoff</span>
+              </div>
+            </div>
+            <a href="/scope?scope=ai" class="text-link">Estimate this blueprint &rarr;</a>
+          </article>
+
+          <article class="blueprint-card surface-card spotlight-card tilt-card anim-reveal">
+            <div class="spotlight-layer"></div>
+            <div>
+              <div class="bento-badge">BLUEPRINT 02 &middot; SAAS &amp; PORTALS</div>
+              <h3>Multi-Role Web &amp; Client Platforms</h3>
+              <p>Custom dashboards, booking engines, billing flows, and staff tools engineered with responsive UX across mobile phones and desktops.</p>
+              <div class="bento-feature-chips">
+                <span class="chip">Next.js / APIs</span>
+                <span class="chip">Auth &amp; Roles</span>
+                <span class="chip">Edge Speed</span>
+              </div>
+            </div>
+            <a href="/scope?scope=web" class="text-link">Estimate this blueprint &rarr;</a>
+          </article>
+
+          <article class="blueprint-card surface-card spotlight-card tilt-card anim-reveal">
+            <div class="spotlight-layer"></div>
+            <div>
+              <div class="bento-badge">BLUEPRINT 03 &middot; SEARCH &amp; CRO</div>
+              <h3>Programmatic SEO &amp; High-Intent Funnels</h3>
+              <p>Regional landing pages, structured schema, Search Console setup, and clean attribution loops turning organic &amp; paid traffic into calls.</p>
+              <div class="bento-feature-chips">
+                <span class="chip">Technical SEO</span>
+                <span class="chip">JSON-LD Schema</span>
+                <span class="chip">Landing CRO</span>
+              </div>
+            </div>
+            <a href="/scope?scope=marketing" class="text-link">Estimate this blueprint &rarr;</a>
+          </article>
+
+          <article class="blueprint-card surface-card spotlight-card tilt-card anim-reveal">
+            <div class="spotlight-layer"></div>
+            <div>
+              <div class="bento-badge">BLUEPRINT 04 &middot; ZERO-TO-ONE</div>
+              <h3>Complete Product + Launch Sprint</h3>
+              <p>Go from validated idea to live web application, embedded AI workflows, and active acquisition funnel inside a single 4&ndash;6 week cycle.</p>
+              <div class="bento-feature-chips">
+                <span class="chip">AI + Web + Ads</span>
+                <span class="chip">QA Hardened</span>
+                <span class="chip">Full Ownership</span>
+              </div>
+            </div>
+            <a href="/scope?scope=full" class="text-link">Estimate this blueprint &rarr;</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: Delivery Snapshot & Common Questions -->
+    <section class="section section-alt">
+      <div class="container">
+        <div class="section-head anim-reveal">
+          <div class="section-kicker mono">DELIVERY &amp; CLARITY</div>
+          <h2>Built Transparently. <em class="serif-accent">Answered Clearly.</em></h2>
+          <p>How sprints run and straightforward answers before you book a call.</p>
+        </div>
+
+        <div class="overview-grid" style="margin-bottom: 34px;">
+          <article class="gate-card surface-card spotlight-card anim-reveal">
+            <div class="spotlight-layer"></div>
+            <div>
+              <div class="bento-badge">STEP 01 &middot; DAY 1–3</div>
+              <h3>Scope &amp; Architecture</h3>
+              <p>Clear milestone plan, system diagram, and timeline reply within 24 hours.</p>
+            </div>
+          </article>
+
+          <article class="gate-card surface-card spotlight-card anim-reveal">
+            <div class="spotlight-layer"></div>
+            <div>
+              <div class="bento-badge">STEP 02 &middot; WEEKS 1–3</div>
+              <h3>Build &amp; 6-Gate QA</h3>
+              <p>Iterative staging links tested across 390px mobile, desktop, and security headers.</p>
+            </div>
+          </article>
+
+          <article class="gate-card surface-card spotlight-card anim-reveal">
+            <div class="spotlight-layer"></div>
+            <div>
+              <div class="bento-badge">STEP 03 &middot; LAUNCH</div>
+              <h3>Deploy &amp; Scale Funnel</h3>
+              <p>Clean domain rollout, Search Console indexing, and conversion telemetry live.</p>
+            </div>
+          </article>
+        </div>
+
+        <div class="faq-list anim-reveal">
+          <details class="faq-item" open>
+            <summary>
+              <span>How fast can AGM Lab ship an AI product, web platform, or marketing funnel?</span>
+              <span class="faq-plus" aria-hidden="true">+</span>
+            </summary>
+            <div class="faq-body">
+              Focused single-track sprints (marketing funnel or web module) typically ship in 1&ndash;3 weeks, custom AI systems in 2&ndash;5 weeks, and complete end-to-end launches in 4&ndash;6 weeks. Use the <a href="/scope">Scope Estimator</a> to preview your exact track.
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <span>Do we keep 100% ownership of source code, domains, and ad accounts?</span>
+              <span class="faq-plus" aria-hidden="true">+</span>
+            </summary>
+            <div class="faq-body">
+              Yes &mdash; zero vendor lock-in. Every GitHub repository, cloud project, domain, and marketing pixel is provisioned under your own accounts with full documentation at handover.
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <span>Can we engage AGM Lab for just one discipline instead of all three?</span>
+              <span class="faq-plus" aria-hidden="true">+</span>
+            </summary>
+            <div class="faq-body">
+              Absolutely. Many clients start with one track &mdash; such as an AI automation assistant, a high-speed web rebuild, or technical SEO &amp; acquisition &mdash; and expand once results are live. See all options on <a href="/services">Services</a>.
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <span>How do you verify quality, mobile responsiveness, and security before launch?</span>
+              <span class="faq-plus" aria-hidden="true">+</span>
+            </summary>
+            <div class="faq-body">
+              Every build goes through our internal 6-gate standard: planning, atomic task verification, real browser QA across desktop and 390px mobile, and strict CSP/input security checks. Read the full breakdown on <a href="/process">How We Work</a>.
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 5: Conversion Launch Banner -->
+    <section class="section">
       <div class="container">
         <div class="cta-banner surface-card spotlight-card anim-reveal">
           <div class="spotlight-layer"></div>
@@ -261,6 +540,6 @@
 
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" integrity="sha384-g4NTh/Iv5PPU4xPyhEWqPcwtNXOvdaDI8LLnyYfyNZOjKJeYQyjzQ9X5275eBjpt" crossorigin="anonymous" referrerpolicy="no-referrer" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" integrity="sha384-Z3REaz79l2IaAZqJsSABtTbhjgOUYyV3p90XNnAPCSHg3EMTz1fouunq9WZRtj3d" crossorigin="anonymous" referrerpolicy="no-referrer" defer></script>
-  <script src="/app.js?v=17" defer></script>
+  <script src="/app.js?v=18" defer></script>
 </body>
 </html>
