@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Scope Estimator — AGM Lab | Timelines &amp; Deliverables</title>
+  <meta name="description" content="Preview your AI product, web application, or digital marketing sprint roadmap, timelines, and deliverables with AGM Lab's interactive Scope Estimator.">
+  <link rel="canonical" href="https://agmlab.web.app/scope">
+  <meta property="og:title" content="Scope Estimator — AGM Lab">
+  <meta property="og:description" content="Interactive sprint roadmap, timeline estimator, and engagement models for AI products, web apps, and growth funnels.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://agmlab.web.app/scope">
+  <meta id="themeColorMeta" name="theme-color" content="#F8F7F4">
+  <script src="/theme-init.js?v=16"></script>
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg?v=16">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css?v=16">
+</head>
+<body>
+  <div class="site-ambient" aria-hidden="true">
+    <div class="ambient-grid"></div>
+    <div class="ambient-orb ambient-orb-a"></div>
+    <div class="ambient-orb ambient-orb-b"></div>
+    <canvas id="heroCanvas" class="hero-canvas"></canvas>
+  </div>
+  <div id="scrollProgress" class="scroll-progress" aria-hidden="true"></div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- Sticky Navigation -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/" class="brand-link" aria-label="AGM Lab Home">
+        <span class="logo-frame">
+          <svg class="brand-mark" viewBox="2 3 28 26" fill="none" aria-hidden="true">
+            <path d="M14.2 4H17.8L29 27.5H22.8L16 13.4L9.2 27.5H3L14.2 4Z" fill="currentColor"/>
+            <path d="M16 17.6L19.7 24.3L16 27.5L12.3 24.3L16 17.6Z" fill="var(--accent)"/>
+          </svg>
+        </span>
+        <span class="brand-name">AGM <span class="brand-name-sub">Lab</span></span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Primary Navigation">
+        <a href="/services">Services</a>
+        <a href="/scope" class="nav-active" aria-current="page">Scope</a>
+        <a href="/process">How We Work</a>
+        <a href="/contact">Contact</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" id="themeToggle" class="theme-toggle" aria-label="Toggle color theme" title="Switch Light / Dark theme">
+          <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+          </svg>
+          <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+        </button>
+        <a href="/contact" class="btn btn-primary btn-sm header-cta">Book a Call</a>
+        <button type="button" id="menuToggle" class="menu-toggle" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobileDrawer">
+          <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 7h16M4 12h16M4 17h16"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobileDrawer" class="mobile-drawer">
+      <a href="/" data-close-drawer>Home</a>
+      <a href="/services" data-close-drawer>Services</a>
+      <a href="/scope" class="nav-active" aria-current="page" data-close-drawer>Scope Estimator</a>
+      <a href="/process" data-close-drawer>How We Work</a>
+      <a href="/contact" data-close-drawer>Contact</a>
+      <a href="/contact" class="btn btn-primary btn-sm" data-close-drawer>Book a Call &rarr;</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="page-hero">
+      <div class="container page-hero-inner">
+        <div class="breadcrumb-line mono anim-hero">
+          <a href="/">Home</a>
+          <span>/</span>
+          <span>Scope Estimator</span>
+        </div>
+        <div class="eyebrow anim-hero">
+          <span class="eyebrow-dot"></span>
+          <span>Transparent Sprint Planning</span>
+        </div>
+        <h1 class="anim-hero">Preview Your Build <em class="serif-accent">Roadmap</em></h1>
+        <p class="page-hero-lead anim-hero">
+          Select the track closest to your goal to inspect realistic sprint timelines, core deliverables, and engineering milestones before booking a call.
+        </p>
+      </div>
+    </section>
+
+    <!-- Interactive Scope Estimator -->
+    <section id="estimator" class="section">
+      <div class="container">
+        <div class="scope-panel surface-card spotlight-card anim-reveal">
+          <div class="spotlight-layer"></div>
+          <div class="scope-header">
+            <div>
+              <div class="section-kicker mono">INTERACTIVE ROADMAP</div>
+              <h2>Configure Your <em class="serif-accent">Track</em></h2>
+            </div>
+            <div class="scope-tabs" role="tablist" aria-label="Project Type Selector">
+              <button type="button" class="scope-tab active" data-scope="ai">AI Product</button>
+              <button type="button" class="scope-tab" data-scope="web">Web Platform</button>
+              <button type="button" class="scope-tab" data-scope="marketing">Marketing</button>
+              <button type="button" class="scope-tab" data-scope="full">Full Launch</button>
+            </div>
+          </div>
+
+          <div class="scope-body">
+            <div class="scope-meta">
+              <span class="pill mono" id="scopeTimeline">Est. Delivery: 2–5 Weeks</span>
+              <span class="pill pill-accent" id="scopeFocus">AI Agent &amp; LLM Product</span>
+            </div>
+            <ul id="scopeList" class="scope-list"></ul>
+            <div class="scope-footer">
+              <span class="hint-text">Clicking customize pre-selects this exact track in your project brief.</span>
+              <a id="customizeScopeBtn" href="/contact?track=AI%20Product%20Development&scope=ai" class="btn btn-primary btn-sm magnetic-btn">Customize This Scope &rarr;</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="ownership-strip anim-reveal">
+          <div>
+            <strong>100% Client Ownership:</strong>
+            <span>Repositories, cloud accounts, domains, ad pixels, and documentation stay in your name from day one.</span>
+          </div>
+          <a href="/process" class="text-link">See our QA standards &rarr;</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Engagement Models -->
+    <section class="section section-alt">
+      <div class="container">
+        <div class="section-head anim-reveal">
+          <div class="section-kicker mono">ENGAGEMENT FORMATS</div>
+          <h2>Choose How We <em class="serif-accent">Collaborate</em></h2>
+          <p>Flexible engagement structures tailored to startups, service businesses, and founders scaling existing software.</p>
+        </div>
+
+        <div class="models-grid">
+          <article class="model-card surface-card spotlight-card anim-reveal">
+            <div class="spotlight-layer"></div>
+            <div>
+              <div class="bento-badge">MODEL 01 &middot; FOCUSED SPRINT</div>
+              <h3>Single-Track Delivery</h3>
+              <p>Ideal when you need one crisp system shipped fast &mdash; an AI lead copilot, conversion landing build, or custom web module.</p>
+              <ul class="clean-list">
+                <li>1–3 week fixed milestone plan</li>
+                <li>Direct founder-level async updates</li>
+                <li>Full QA verification &amp; clean handover</li>
+              </ul>
+            </div>
+            <button type="button" class="text-action" data-service="Web Development">Start a Sprint &rarr;</button>
+          </article>
+
+          <article class="model-card surface-card spotlight-card anim-reveal">
+            <div class="spotlight-layer"></div>
+            <div>
+              <div class="bento-badge">MODEL 02 &middot; END-TO-END LAUNCH</div>
+              <h3>Product + Growth Launch</h3>
+              <p>Complete build-to-market execution combining your web application, AI workflows, SEO setup, and launch funnel.</p>
+              <ul class="clean-list">
+                <li>4–6 week phased production rollout</li>
+                <li>Weekly live staging previews</li>
+                <li>Analytics, tracking &amp; security audit</li>
+              </ul>
+            </div>
+            <button type="button" class="text-action" data-service="Full-Stack Launch (Web + AI + Growth)">Book Full Launch &rarr;</button>
+          </article>
+
+          <article class="model-card surface-card spotlight-card anim-reveal">
+            <div class="spotlight-layer"></div>
+            <div>
+              <div class="bento-badge">MODEL 03 &middot; GROWTH PARTNER</div>
+              <h3>Continuous Iteration &amp; SEO</h3>
+              <p>Ongoing monthly feature sprints, technical SEO expansion, funnel experiments, and AI automation maintenance.</p>
+              <ul class="clean-list">
+                <li>Prioritized weekly shipping queue</li>
+                <li>Conversion &amp; search ranking reviews</li>
+                <li>Cancel or pause anytime</li>
+              </ul>
+            </div>
+            <button type="button" class="text-action" data-service="Digital Marketing">Discuss Retainer &rarr;</button>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>&copy; 2026 AGM Lab &middot; Your AI Growth Marketing Partner &middot; Founded by Vivek Debnath.</div>
+      <div class="footer-links">
+        <a href="/">Home</a>
+        <a href="/services">Services</a>
+        <a href="/process">How We Work</a>
+        <a href="/contact">Contact</a>
+        <a href="mailto:vivekdvnath@gmail.com">vivekdvnath@gmail.com</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" integrity="sha384-g4NTh/Iv5PPU4xPyhEWqPcwtNXOvdaDI8LLnyYfyNZOjKJeYQyjzQ9X5275eBjpt" crossorigin="anonymous" referrerpolicy="no-referrer" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" integrity="sha384-Z3REaz79l2IaAZqJsSABtTbhjgOUYyV3p90XNnAPCSHg3EMTz1fouunq9WZRtj3d" crossorigin="anonymous" referrerpolicy="no-referrer" defer></script>
+  <script src="/app.js?v=16" defer></script>
+</body>
+</html>

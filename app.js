@@ -160,6 +160,7 @@ function selectScope(key) {
   const focusEl = document.getElementById("scopeFocus");
   const listEl = document.getElementById("scopeList");
   const serviceSelect = document.getElementById("clientService");
+  const customizeBtn = document.getElementById("customizeScopeBtn");
 
   if (timelineEl) timelineEl.textContent = data.timeline;
   if (focusEl) focusEl.textContent = data.focus;
@@ -172,15 +173,39 @@ function selectScope(key) {
     listEl.replaceChildren(...nodes);
   }
   if (serviceSelect) serviceSelect.value = data.serviceValue;
+  if (customizeBtn) {
+    customizeBtn.setAttribute(
+      "href",
+      `/contact?track=${encodeURIComponent(data.serviceValue)}&scope=${encodeURIComponent(key)}`
+    );
+  }
 }
 
 function selectServiceForBrief(serviceName) {
   const serviceSelect = document.getElementById("clientService");
-  if (serviceSelect) serviceSelect.value = serviceName;
+  if (!serviceSelect) {
+    window.location.href = `/contact?track=${encodeURIComponent(serviceName)}`;
+    return;
+  }
+  serviceSelect.value = serviceName;
   const contact = document.getElementById("contact");
   if (contact) contact.scrollIntoView({ behavior: "smooth" });
   const nameInput = document.getElementById("clientName");
   if (nameInput) setTimeout(() => nameInput.focus(), 400);
+}
+
+function applyUrlTrackPrefill() {
+  const params = new URLSearchParams(window.location.search);
+  const track = params.get("track");
+  const scopeKey = params.get("scope");
+
+  if (scopeKey && SCOPE_PRESETS[scopeKey] && document.querySelector(".scope-tab")) {
+    selectScope(scopeKey);
+  }
+  const serviceSelect = document.getElementById("clientService");
+  if (serviceSelect && track && ALLOWED_SERVICES.has(track)) {
+    serviceSelect.value = track;
+  }
 }
 
 function copyEmail() {
@@ -530,13 +555,25 @@ function initAnimationsAndCounters() {
   if (typeof window.ScrollTrigger !== "undefined") {
     window.gsap.registerPlugin(window.ScrollTrigger);
 
-    window.gsap.from(".bento-grid .anim-card", {
-      scrollTrigger: { trigger: ".bento-grid", start: "top 88%", once: true },
-      y: 18,
-      duration: 0.5,
-      stagger: 0.07,
-      ease: "power2.out",
-      clearProps: "transform"
+    if (document.querySelector(".bento-grid .anim-card")) {
+      window.gsap.from(".bento-grid .anim-card", {
+        scrollTrigger: { trigger: ".bento-grid", start: "top 88%", once: true },
+        y: 18,
+        duration: 0.5,
+        stagger: 0.07,
+        ease: "power2.out",
+        clearProps: "transform"
+      });
+    }
+
+    document.querySelectorAll(".anim-reveal").forEach((el) => {
+      window.gsap.from(el, {
+        scrollTrigger: { trigger: el, start: "top 90%", once: true },
+        y: 14,
+        duration: 0.45,
+        ease: "power2.out",
+        clearProps: "transform"
+      });
     });
 
     window.ScrollTrigger.refresh();
@@ -583,8 +620,9 @@ document.addEventListener("DOMContentLoaded", () => {
   } catch (_) {}
   initEventBindings();
   selectShowcase("ai", false);
-  startShowcaseCycle();
+  if (document.querySelector(".hero-showcase")) startShowcaseCycle();
   selectScope("ai");
+  applyUrlTrackPrefill();
   initHeroCanvas();
   initInteractivePolish();
   initAnimationsAndCounters();
