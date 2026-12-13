@@ -199,7 +199,7 @@ main, .site-footer {
 .brand-link {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
+  gap: 9px;
   text-decoration: none;
   color: inherit;
   min-width: 0;
@@ -209,21 +209,28 @@ main, .site-footer {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 28px;
-  height: 28px;
+  width: 26px;
+  height: 26px;
   flex-shrink: 0;
   color: var(--text-main);
 }
 .brand-mark {
-  width: 28px;
-  height: 28px;
+  width: 26px;
+  height: 26px;
   display: block;
 }
 
 .brand-name {
   font-weight: 700;
-  font-size: 1.08rem;
-  letter-spacing: -0.025em;
+  font-size: 1.06rem;
+  letter-spacing: -0.03em;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 4px;
+}
+.brand-name-sub {
+  font-weight: 500;
+  color: var(--text-muted);
 }
 
 .desktop-nav {
