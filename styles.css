@@ -267,8 +267,13 @@ main, .site-footer {
 }
 .theme-toggle:hover, .menu-toggle:hover { border-color: var(--border-strong); }
 
-html[data-theme="light"] .icon-sun { display: none; }
-html[data-theme="dark"] .icon-moon { display: none; }
+.theme-monitor {
+  width: 18px;
+  height: 18px;
+  display: block;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+html[data-theme="dark"] .theme-monitor { transform: scaleX(-1); }
 .menu-toggle { display: none; }
 
 .mobile-drawer {

@@ -76,17 +76,48 @@ const SCOPE_PRESETS = {
 let activeShowKey = "ai";
 let autoCycleTimer = null;
 
-function applyTheme(theme) {
+function applyTheme(theme, persist = false) {
   const next = theme === "dark" ? "dark" : "light";
   document.documentElement.setAttribute("data-theme", next);
   const meta = document.getElementById("themeColorMeta");
   if (meta) meta.setAttribute("content", next === "dark" ? "#0C0D11" : "#F8F7F4");
-  try { localStorage.setItem("agm_lab_theme", next); } catch (_) {}
+  const toggleBtn = document.getElementById("themeToggle");
+  if (toggleBtn) {
+    const label = next === "dark" ? "Dark theme active — click monitor to switch to Light" : "Light theme active — click monitor to switch to Dark";
+    toggleBtn.setAttribute("aria-label", label);
+    toggleBtn.setAttribute("title", label);
+    toggleBtn.setAttribute("aria-pressed", String(next === "dark"));
+  }
+  if (persist) {
+    try { localStorage.setItem("agm_lab_theme", next); } catch (_) {}
+  }
 }
 
 function toggleTheme() {
   const current = document.documentElement.getAttribute("data-theme") || "light";
-  applyTheme(current === "light" ? "dark" : "light");
+  applyTheme(current === "light" ? "dark" : "light", true);
+}
+
+function initSystemThemeSync() {
+  if (!window.matchMedia) return;
+  const mq = window.matchMedia("(prefers-color-scheme: dark)");
+  let saved = null;
+  try { saved = localStorage.getItem("agm_lab_theme"); } catch (_) {}
+  if (saved === "dark" || saved === "light") {
+    applyTheme(saved, false);
+  } else {
+    applyTheme(mq.matches ? "dark" : "light", false);
+  }
+  const onChange = (e) => {
+    try {
+      const explicit = localStorage.getItem("agm_lab_theme");
+      if (explicit === "dark" || explicit === "light") return;
+    } catch (_) {}
+    applyTheme(e.matches ? "dark" : "light", false);
+  };
+  if (typeof mq.addEventListener === "function") {
+    mq.addEventListener("change", onChange);
+  }
 }
 
 function showToast(msg) {
@@ -614,10 +645,7 @@ function initEventBindings() {
 }
 
 document.addEventListener("DOMContentLoaded", () => {
-  try {
-    const saved = localStorage.getItem("agm_lab_theme");
-    if (saved === "dark" || saved === "light") applyTheme(saved);
-  } catch (_) {}
+  initSystemThemeSync();
   initEventBindings();
   selectShowcase("ai", false);
   if (document.querySelector(".hero-showcase")) startShowcaseCycle();
